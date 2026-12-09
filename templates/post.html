@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{TITLE}} · {{SITE_NAME}}</title>
+<meta name="description" content="{{DESC}}">
+<link rel="canonical" href="{{CANONICAL}}">
+<link rel="alternate" type="application/rss+xml" title="{{SITE_NAME}}" href="/rss.xml">
+<link rel="icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/core.css">
+<link rel="stylesheet" href="/assets/css/post.css">
+<script>try{var d=document.documentElement;d.dataset.theme=JSON.parse(localStorage.getItem('theme')||'"light"');d.classList.add('js')}catch(e){}</script>
+</head>
+<body>
+<div id="site-nav"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main class="wrap post-layout">
+  <article class="panel post">
+    <header class="post-head">
+      <p class="post-meta"><time datetime="{{DATE_ISO}}">{{DATE}}</time><span>·</span>{{READ}} 分钟读完<span>·</span>{{TAGS}}</p>
+      <h1>{{TITLE}}</h1>
+    </header>
+    <div class="prose">{{CONTENT}}</div>
+    <nav class="post-nav">{{PREV}}{{NEXT}}</nav>
+  </article>
+  <aside class="panel toc" aria-label="目录"><h2>目录</h2>{{TOC}}</aside>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="/js/shell.js"></script>
+</body>
+</html>

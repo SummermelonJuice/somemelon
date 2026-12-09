@@ -1,0 +1,16 @@
+{
+  "name": "somemelon",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Somemelon · 瓜王的个人站点",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "check": "node tools/check.mjs",
+    "dev": "node tools/build.mjs && node tools/serve.mjs",
+    "test": "node tools/build.mjs && node tools/check.mjs"
+  },
+  "devDependencies": {
+    "marked": "^12.0.2"
+  }
+}

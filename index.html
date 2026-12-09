@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Somemelon · 欢迎来到瓜田</title>
+<meta name="description" content="欢迎来到瓜田，我是瓜王。">
+<link rel="alternate" type="application/rss+xml" title="Somemelon" href="/rss.xml">
+<link rel="icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/core.css">
+<script>try{var d=document.documentElement;d.dataset.theme=JSON.parse(localStorage.getItem('theme')||'"light"');d.classList.add('js')}catch(e){}</script>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<main class="wrap">
+  <section class="panels">
+    <div class="panel hero p-hero" data-reveal>
+      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
+      <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span>
+      <span class="badge">瓜田 · 自留地</span>
+      <h1>欢迎来到瓜田</h1>
+      <p class="sub">我是瓜王。</p>
+      <p class="type" data-type="写点东西、存点图片、偶尔玩个小游戏。"></p>
+      <div class="cta">
+        <a class="btn primary" href="/blog/">看文章</a>
+        <a class="btn" href="/apps/">逛应用</a>
+      </div>
+    </div>
+
+    <div class="panel p-posts" data-reveal>
+      <h2>最新文章</h2>
+      <div class="post-list" data-posts></div>
+      <p style="margin:14px 0 0"><a class="btn ghost" href="/blog/">全部文章 →</a></p>
+    </div>
+
+    <div class="panel p-status" data-reveal>
+      <h2>瓜王状态</h2>
+      <dl class="status-list" data-status></dl>
+    </div>
+
+    <div class="panel p-omikuji" data-reveal>
+      <h2>每日御神签</h2>
+      <div data-module="omikuji"></div>
+    </div>
+
+    <div class="panel p-apps" data-reveal>
+      <h2>好玩的东西</h2>
+      <div class="app-grid" data-apps></div>
+    </div>
+  </section>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/home.js"></script>
+</body>
+</html>

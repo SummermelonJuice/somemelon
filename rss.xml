@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>Somemelon</title>
+  <link>https://somemelon.pages.dev</link>
+  <description>欢迎来到瓜田，我是瓜王。</description>
+  <item>
+    <title>藏在瓜田里的小机关</title>
+    <link>https://somemelon.pages.dev/blog/posts/hidden-features.html</link>
+    <pubDate>Thu, 10 Dec 2026 00:00:00 GMT</pubDate>
+    <description>快捷键、每日签、主题切换……这个站点藏了几个小功能，你发现了几个？</description>
+  </item>
+  <item>
+    <title>你好，瓜田</title>
+    <link>https://somemelon.pages.dev/blog/posts/hello-guatian.html</link>
+    <pubDate>Wed, 09 Dec 2026 00:00:00 GMT</pubDate>
+    <description>这个小站开张了。说说它是什么、为什么做、以后会变成什么样。</description>
+  </item>
+</channel></rss>

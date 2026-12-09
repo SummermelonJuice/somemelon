@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>应用 · Somemelon</title>
+<meta name="description" content="瓜田里的各种小功能。">
+<link rel="icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/core.css">
+<script>try{var d=document.documentElement;d.dataset.theme=JSON.parse(localStorage.getItem('theme')||'"light"');d.classList.add('js')}catch(e){}</script>
+</head>
+<body>
+<div id="site-nav"></div>
+
+<main class="wrap">
+  <h1 class="section-title">应用</h1>
+  <div class="app-grid" data-apps></div>
+  <div data-stage hidden></div>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="/js/shell.js"></script>
+<script type="module" src="/js/apps.js"></script>
+</body>
+</html>

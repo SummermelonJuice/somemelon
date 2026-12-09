@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>你好，瓜田 · Somemelon</title>
+<meta name="description" content="这个小站开张了。说说它是什么、为什么做、以后会变成什么样。">
+<link rel="canonical" href="https://somemelon.pages.dev/blog/posts/hello-guatian.html">
+<link rel="alternate" type="application/rss+xml" title="Somemelon" href="/rss.xml">
+<link rel="icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="/assets/css/core.css">
+<link rel="stylesheet" href="/assets/css/post.css">
+<script>try{var d=document.documentElement;d.dataset.theme=JSON.parse(localStorage.getItem('theme')||'"light"');d.classList.add('js')}catch(e){}</script>
+</head>
+<body>
+<div id="site-nav"></div>
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<main class="wrap post-layout">
+  <article class="panel post">
+    <header class="post-head">
+      <p class="post-meta"><time datetime="2026-12-09">2026-12-09</time><span>·</span>1 分钟读完<span>·</span><a class="tag" href="/blog/?tag=%E9%9A%8F%E7%AC%94">随笔</a><a class="tag" href="/blog/?tag=%E7%AB%99%E7%82%B9">站点</a></p>
+      <h1>你好，瓜田</h1>
+    </header>
+    <div class="prose"><h2 id="s-1">这里是哪</h2>
+<p>欢迎来到瓜田，我是瓜王。</p>
+<p>这是我的自留地：写点东西，存点图片，偶尔放几个自己玩的小游戏。没有人催更，也没有人考核。</p>
+<h2 id="s-2">为什么要有自己的小站</h2>
+<p>公众号、朋友圈、各种平台当然方便，但总归是别人的地盘。放在自己这里的好处是：</p>
+<ul>
+<li>想写成什么样就写成什么样</li>
+<li>想加什么奇怪的功能就加什么</li>
+<li>十年后它还在，链接还能打开</li>
+</ul>
+<h2 id="s-3">它是怎么搭的</h2>
+<p>整个站点是纯静态的，没有数据库，也没有后台服务器。写文章只需要在 <code>content/posts/</code> 里丢一个 Markdown 文件，然后跑一次构建：</p>
+<div class="code"><button type="button" class="copy" data-copy>复制</button><pre><code class="language-bash">npm run build
+</code></pre></div>
+<p>构建脚本会把 Markdown 变成 HTML，顺手生成搜索索引、RSS 和站点地图。</p>
+<h2 id="s-4">以后会加什么</h2>
+<ol>
+<li>图片分享：拍立得式的瀑布流</li>
+<li>文章评论：挂在每篇文章下面</li>
+<li>留言板：想聊天的话来这里</li>
+<li>小游戏：摸鱼用</li>
+</ol>
+<p>每加一个功能，都只是往 <code>modules/</code> 里多放一个文件夹而已。</p>
+<blockquote>
+<p>先把瓜苗种上，瓜熟蒂落是以后的事。</p>
+</blockquote>
+</div>
+    <nav class="post-nav"><a class="btn ghost" href="/blog/posts/hidden-features.html">上一篇：藏在瓜田里的小机关</a></nav>
+  </article>
+  <aside class="panel toc" aria-label="目录"><h2>目录</h2><ol><li class="lv2"><a href="#s-1">这里是哪</a></li><li class="lv2"><a href="#s-2">为什么要有自己的小站</a></li><li class="lv2"><a href="#s-3">它是怎么搭的</a></li><li class="lv2"><a href="#s-4">以后会加什么</a></li></ol></aside>
+</main>
+
+<footer id="site-footer"></footer>
+<script type="module" src="/js/shell.js"></script>
+</body>
+</html>
