@@ -273,7 +273,7 @@ summary: 一句话摘要            # 可选，缺省自动截取
 - 域名先用免费的 `xxx.pages.dev`，以后有好域名再换（改 `js/config.js` 的 `url` + Cloudflare 绑定即可）
 - 托管：Cloudflare Pages + Workers/KV；评论：Giscus
 - 第一期功能：博客主体 + 图库 + 文章评论 + 留言板
-- GitHub 账号：**Eihey**（显示名 SummermelonJuice）——接 Giscus 评论时用，授权在浏览器里自行完成
+- GitHub 账号：登录名 **SummermelonJuice**（显示名 Eihey），仓库 `SummermelonJuice/somemelon`（公开，已推送）——接 Giscus 评论用
 - 隐私约定：**邮箱、密码等隐私信息一律不写入仓库、文档或配置**（仓库是公开的，git 历史删不掉）
 
 待确认：

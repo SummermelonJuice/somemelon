@@ -15,36 +15,41 @@
 
 <main class="wrap">
   <section class="panels">
-    <div class="panel hero p-hero" data-reveal>
-      <span class="cloud c1"></span><span class="cloud c2"></span><span class="cloud c3"></span>
-      <span class="sparkle s1">✦</span><span class="sparkle s2">✦</span>
-      <span class="badge">瓜田 · 自留地</span>
-      <h1>欢迎来到瓜田</h1>
-      <p class="sub">我是瓜王。</p>
-      <p class="type" data-type="写点东西、存点图片、偶尔玩个小游戏。"></p>
-      <div class="cta">
-        <a class="btn primary" href="/blog/">看文章</a>
-        <a class="btn" href="/apps/">逛应用</a>
+    <div class="panel hero p-hero">
+      <img class="hero-img" src="/assets/img/hero-girl.webp" alt="戴草帽的少女坐在瓜田边画画" fetchpriority="high">
+      <div class="hero-mask"></div>
+      <div class="speed"></div>
+      <span class="petal"></span><span class="petal"></span><span class="petal"></span><span class="petal"></span>
+      <span class="star s1">✦</span><span class="star s2">✦</span>
+      <div class="hero-text">
+        <div class="nameplate"><b>瓜田主理人</b><span>melon king</span></div>
+        <h1>欢迎来到瓜田</h1>
+        <p class="hero-sub">我是<mark>瓜王</mark>。</p>
+        <div class="bubble">今天也来吃瓜吗？</div>
+        <div class="cta">
+          <a class="btn" href="/blog/">看文章</a>
+          <a class="btn ghost" href="/apps/">逛应用</a>
+        </div>
       </div>
     </div>
 
-    <div class="panel p-posts" data-reveal>
+    <div class="panel p-posts" data-no="1" data-reveal>
       <h2>最新文章</h2>
       <div class="post-list" data-posts></div>
       <p style="margin:14px 0 0"><a class="btn ghost" href="/blog/">全部文章 →</a></p>
     </div>
 
-    <div class="panel p-status" data-reveal>
+    <div class="panel p-status dots" data-no="2" data-reveal>
       <h2>瓜王状态</h2>
       <dl class="status-list" data-status></dl>
     </div>
 
-    <div class="panel p-omikuji" data-reveal>
+    <div class="panel p-omikuji" data-no="3" data-reveal>
       <h2>每日御神签</h2>
       <div data-module="omikuji"></div>
     </div>
 
-    <div class="panel p-apps" data-reveal>
+    <div class="panel p-apps" data-no="4" data-reveal>
       <h2>好玩的东西</h2>
       <div class="app-grid" data-apps></div>
     </div>

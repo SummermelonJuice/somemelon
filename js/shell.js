@@ -1,12 +1,10 @@
 // 全站外壳：导航、页脚、主题、搜索面板、代码复制、阅读进度、目录高亮、小彩蛋
-import { $, $$, h, bus, store, onReady, debounce, clamp, rand, observe, mountModule, createCtx, reducedMotion, SITE_ROOT } from './core.js';
+import { $, $$, h, onReady, debounce, clamp, rand, observe, mountModule, createCtx, reducedMotion, SITE_ROOT } from './core.js';
 import { SITE, NAV } from './config.js';
 import { loadModules } from './registry.js';
 
 const ICONS = {
   search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>',
-  moon: '<svg viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
-  sun: '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
 };
 
 /* ---------- 导航与页脚 ---------- */
@@ -26,8 +24,7 @@ function renderNav() {
           h('small', {}, '瓜田')),
         h('div', { class: 'nav-links' }, links),
         h('div', { class: 'nav-tools' },
-          h('button', { class: 'icon-btn', type: 'button', 'aria-label': '搜索', title: '搜索（Ctrl + K）', html: ICONS.search, onclick: openSearch }),
-          h('button', { class: 'icon-btn', type: 'button', 'aria-label': '切换主题', title: '切换主题', html: themeIcon(), onclick: toggleTheme }))))
+          h('button', { class: 'icon-btn', type: 'button', 'aria-label': '搜索', title: '搜索（Ctrl + K）', html: ICONS.search, onclick: openSearch }))))
   );
 }
 
@@ -35,21 +32,12 @@ function renderFooter() {
   const host = $('#site-footer');
   if (!host) return;
   host.className = 'site-footer';
+  const year = new Date().getFullYear();
+  const span = year > SITE.since ? `${SITE.since}–${year}` : `${year}`;
   host.replaceChildren(
-    h('p', {}, `© ${SITE.since}–${new Date().getFullYear()} ${SITE.name} · ${SITE.author}`),
+    h('p', {}, `© ${span} ${SITE.name} · ${SITE.author}`),
     h('p', {}, SITE.desc, ' · ', h('a', { href: '/rss.xml' }, 'RSS'), ' · 本站无 Cookie、无追踪')
   );
-}
-
-/* ---------- 主题 ---------- */
-const themeIcon = () => (document.documentElement.dataset.theme === 'night' ? ICONS.sun : ICONS.moon);
-function toggleTheme() {
-  const next = document.documentElement.dataset.theme === 'night' ? 'light' : 'night';
-  document.documentElement.dataset.theme = next;
-  store.set('theme', next);
-  bus.emit('theme:change', { theme: next });
-  const btn = $('[aria-label="切换主题"]');
-  if (btn) btn.innerHTML = themeIcon();
 }
 
 /* ---------- 搜索面板（Ctrl/Cmd + K） ---------- */

@@ -75,7 +75,14 @@ export function onReady(fn) {
 export function observe(targets, cb, opts = { threshold: 0.12, rootMargin: '40px' }) {
   const list = typeof targets === 'string' ? $$(targets) : [].concat(targets);
   if (!list.length) return;
-  if (!('IntersectionObserver' in window)) { list.forEach(cb); return; }
+  const pending = [];
+  for (const el of list) {
+    // 零面积元素（比如还没挂载内容的模块容器）永远达不到阈值，直接触发
+    if (!el.clientWidth || !el.clientHeight) cb(el);
+    else pending.push(el);
+  }
+  if (!pending.length) return;
+  if (!('IntersectionObserver' in window)) { pending.forEach(cb); return; }
   const io = new IntersectionObserver(entries => {
     for (const e of entries) {
       if (!e.isIntersecting) continue;
@@ -83,7 +90,7 @@ export function observe(targets, cb, opts = { threshold: 0.12, rootMargin: '40px
       cb(e.target);
     }
   }, opts);
-  list.forEach(el => io.observe(el));
+  pending.forEach(el => io.observe(el));
 }
 
 /** 模块样式按需注入，去重 */
