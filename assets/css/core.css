@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .guide-grid{display:grid;gap:14px}
 .guide-card{display:flex;gap:16px;align-items:stretch;padding:12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);transition:transform .15s,box-shadow .15s}
 .guide-card:hover{transform:translate(-2px,-3px);box-shadow:6px 6px 0 var(--sky)}
-.guide-card img{flex:0 0 clamp(140px,30%,300px);width:clamp(140px,30%,300px);min-height:150px;object-fit:contain;background:var(--sky-ll);border:2px solid var(--ink);border-radius:10px}
+.guide-card img{flex:0 0 clamp(140px,30%,300px);width:clamp(140px,30%,300px);aspect-ratio:3/2;object-fit:cover;background:var(--sky-ll);border:2px solid var(--ink);border-radius:10px}
 .guide-card-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
 .guide-card b{display:block;font-size:18px;font-weight:900;line-height:1.35;color:var(--ink)}
 .guide-card p{margin:4px 0 8px;font-size:13px;color:#5b6b7d}
@@ -190,6 +190,18 @@ button{font:inherit;color:inherit;cursor:pointer}
   .mascot-say{max-width:150px;margin-bottom:76px;font-size:12px}
 }
 @media print{.mascot{display:none}}
+
+/* ---------- 左下角：水饺 ---------- */
+.cat{position:fixed;left:10px;bottom:0;z-index:40;display:flex;flex-direction:column-reverse;align-items:flex-start;gap:6px;pointer-events:none}
+.cat img{height:132px;width:auto;pointer-events:auto;cursor:pointer;filter:drop-shadow(0 5px 0 rgba(47,111,168,.22));transition:transform .2s}
+.cat img:hover{transform:translateY(-4px) rotate(-3deg)}
+.cat-say{pointer-events:none;max-width:164px;margin:0;padding:8px 12px;border:3px solid var(--ink);border-radius:14px;background:#fff;font-size:13px;font-weight:700;box-shadow:0 3px 0 var(--ink);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s}
+.cat-say.on{opacity:1;transform:none}
+@media (max-width:560px){
+  .cat img{height:86px}
+  .cat-say{max-width:130px;font-size:12px}
+}
+@media print{.cat{display:none}}
 
 /* ---------- 应用页横幅（纯色，不放人物） ---------- */
 .apps-banner{margin:22px 0 18px;padding:20px 22px;border:3px solid var(--ink);border-radius:16px;box-shadow:var(--shadow);

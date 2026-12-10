@@ -204,7 +204,39 @@ function initMascot() {
     onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } },
   });
   document.body.append(h('div', { class: 'mascot' }, say, img));
-  setTimeout(show, 1200);
+  // 窄屏内容没有页边距可让，不自动弹气泡，点一下才说
+  if (window.innerWidth > 560) setTimeout(show, 1200);
+}
+
+/* ---------- 左下角：站主的猫「水饺」 ---------- */
+const CAT_LINES = [
+  '喵～我是水饺。',
+  '别卷了，摸摸我。',
+  '今天也按时吃饭了吗？',
+  '瓜田的瓜我先尝一口。',
+  '点我可以换一句。',
+];
+
+function initCat() {
+  if ($('.cat')) return;
+  const say = h('p', { class: 'cat-say', 'aria-live': 'polite' });
+  let i = 0;
+  let timer;
+  const show = () => {
+    say.textContent = CAT_LINES[i];
+    say.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => say.classList.remove('on'), 6000);
+  };
+  const next = () => { i = (i + 1) % CAT_LINES.length; show(); };
+  const img = h('img', {
+    src: '/assets/img/cat.webp', alt: '水饺', width: 217, height: 300,
+    role: 'button', tabindex: '0', 'aria-label': '水饺，点一下换一句话',
+    onclick: next,
+    onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } },
+  });
+  document.body.append(h('div', { class: 'cat' }, img, say));
+  if (window.innerWidth > 560) setTimeout(show, 2400);
 }
 
 onReady(() => {
@@ -215,4 +247,5 @@ onReady(() => {
   initFun();
   initInlineModules();
   initMascot();
+  initCat();
 });
