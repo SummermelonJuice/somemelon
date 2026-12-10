@@ -107,4 +107,4 @@ export async function mountModule(mod, el, ctx) {
   await mod.mount(el, ctx);
 }
 
-export const createCtx = () => ({ bus, store, h, $, $$, SITE_ROOT });
+export const createCtx = () => ({ bus, store, h, $, $$, SITE_ROOT, reducedMotion });

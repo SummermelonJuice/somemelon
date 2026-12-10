@@ -9,7 +9,7 @@ onReady(async () => {
 
   let posts = [];
   try {
-    posts = await (await fetch(new URL('index.json', SITE_ROOT))).json();
+    posts = await (await fetch(new URL('blog/index.json', SITE_ROOT))).json();
   } catch {
     listEl.replaceChildren(h('p', { class: 'muted' }, '文章列表加载失败。'));
     return;

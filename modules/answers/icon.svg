@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="答案书">
+  <path d="M10 14h20a6 6 0 0 1 6 6v30a6 6 0 0 0-6-6H10z" fill="#ffffff" stroke="#2f6ea8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M54 14H34a6 6 0 0 0-6 6v30a6 6 0 0 1 6-6h20z" fill="#d8efff" stroke="#2f6ea8" stroke-width="3" stroke-linejoin="round"/>
+  <path d="M40 26h8M40 32h8M40 38h5" stroke="#5bb8f5" stroke-width="3" stroke-linecap="round"/>
+  <path d="M20 26l2.2 4.4 4.8.7-3.5 3.4.8 4.8-4.3-2.3-4.3 2.3.8-4.8-3.5-3.4 4.8-.7z" fill="#ffd95e" stroke="#2f6ea8" stroke-width="2" stroke-linejoin="round"/>
+</svg>

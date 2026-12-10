@@ -13,6 +13,7 @@ export const SITE = {
 export const NAV = [
   { label: '首页', href: '/' },
   { label: '文章', href: '/blog/' },
+  { label: '攻略', href: '/guides/' },
   { label: '应用', href: '/apps/' },
 ];
 

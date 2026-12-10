@@ -1,9 +1,18 @@
 // 首页：状态卡、最新文章、模块入口
 import { $, h, onReady, SITE_ROOT } from './core.js';
 import { STATUS } from './config.js';
+import { guides, guideCard } from './guides.js';
 import { loadModules } from './registry.js';
 
 onReady(async () => {
+  const guidesEl = $('[data-guides]');
+  if (guidesEl) {
+    guidesEl.replaceChildren(
+      ...guides.map(g => guideCard(g, h)),
+      ...(guides.length ? [] : [h('p', { class: 'muted' }, '还没有攻略。')])
+    );
+  }
+
   const statusEl = $('[data-status]');
   if (statusEl) {
     statusEl.replaceChildren(...STATUS.map(s => h('div', {}, h('dt', {}, s.label), h('dd', {}, s.value))));

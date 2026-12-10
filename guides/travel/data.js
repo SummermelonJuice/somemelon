@@ -2,6 +2,7 @@
 // 地图为简化示意图，非测绘比例；车费、班次、票价等以出行前官方信息为准。
 
 const MAP = name => new URL(`./maps/${name}`, import.meta.url).href;
+const IMG = name => new URL(`./img/${name}`, import.meta.url).href;
 
 export const GUIDE = {
   title: '香港 · 麦理浩径东坝环线',
@@ -9,6 +10,8 @@ export const GUIDE = {
   chips: ['徒步 8–10km', '爬升 430–630m', '单向不走回头路', '罗湖口岸 6:30–24:00'],
   intro:
     '第一天走香港最漂亮的山海线：从万宜水库东坝出发，一路穿到西湾亭坐村巴出西贡，晚上在尖沙咀看维港；第二天在深圳走海岸栈道、看日落收尾。全程不走回头路，真正必须卡住的只有一趟 18:00 收班的村巴。',
+  cover: IMG('cover.webp'),
+  credits: '照片来自 Wikimedia Commons（CC BY-SA 等授权，详见 CREDITS.md）；标注「示意图」的三张为 AI 生成，非实景。',
   tabs: [
     {
       id: 'route',
@@ -19,19 +22,19 @@ export const GUIDE = {
           t: 'timeline',
           items: [
             { slot: '上午', title: '深圳出发 → 罗湖口岸', detail: '自驾到口岸周边社会车场（提前一天预约，¥25–40/天，步行 5–10 分钟）。春风路一带吃早饭，便利店补每人 1.5L 水、面包、能量棒。' },
-            { slot: '上午', title: '过关', detail: '罗湖口岸 6:30–24:00，畅通 8–15 分钟。分两条队排更快；罗湖桥上不能拍照；香港入境小票留好。' },
+            { slot: '上午', title: '过关', img: 'luohu', detail: '罗湖口岸 6:30–24:00，畅通 8–15 分钟。分两条队排更快；罗湖桥上不能拍照；香港入境小票留好。' },
             { slot: '上午', title: '罗湖 → 东坝（的士直达）', detail: '45–55 分钟，HK$280–340/车。跟师傅说“万宜水库东坝”；优先拦绿的（只跑新界，西贡属新界，所以能直达）。' },
             { slot: '中午', title: '东坝整装', detail: '这里只有旱厕，补水、涂防晒。车不进港。' },
-            { slot: '中午', title: '第一个决定：破边洲去不去', detail: '走到入口（9A 小巴站旁）看一眼队伍：≤15 人且在动 → 去；15–30 人 → 去但压缩到观景台；>30 人或不动 → 放弃，直接走浪茄。' },
+            { slot: '中午', title: '第一个决定：破边洲去不去', img: 'popinchau', detail: '走到入口（9A 小巴站旁）看一眼队伍：≤15 人且在动 → 去；15–30 人 → 去但压缩到观景台；>30 人或不动 → 放弃，直接走浪茄。' },
             { slot: '中午', title: '午餐', detail: '自带饭团/三明治。破边洲、浪茄一带零补给。' },
             { slot: '下午', title: '东坝 → 浪茄湾', detail: '2.7km 下坡，约 50 分钟。水泥径加石阶，好走，有少量树荫。' },
-            { slot: '下午', title: '浪茄湾', detail: '白沙 + 清水，只停 20 分钟（去了破边洲就得压缩它）。' },
-            { slot: '下午', title: '翻西湾山', detail: '3.0km，约 1 小时 10 分，从海边一路升到 314m，全程几乎无遮阴——这是全天最累的一段。' },
-            { slot: '下午', title: '西湾', detail: '士多补一碗豆腐花（HK$20–30），停 20 分钟。' },
+            { slot: '下午', title: '浪茄湾', img: 'longke', detail: '白沙 + 清水，只停 20 分钟（去了破边洲就得压缩它）。' },
+            { slot: '下午', title: '翻西湾山', img: 'trail', detail: '3.0km，约 1 小时 10 分，从海边一路升到 314m，全程几乎无遮阴——这是全天最累的一段。' },
+            { slot: '下午', title: '西湾', img: 'saiwan', detail: '士多补一碗豆腐花（HK$20–30），停 20 分钟。' },
             { slot: '傍晚', title: '西湾 → 吹筒坳 → 西湾亭', detail: '1.5km + 0.8km 上坡，约 50 分钟。' },
             { slot: '傍晚', title: '西湾亭 → 西贡', detail: 'NR29 村巴 25 分钟，HK$19–20/人。班次 15:30 / 16:45 / 17:00 / 17:30 / 18:00（尾班），只收现金或八达通。' },
             { slot: '晚上', title: '西贡 → 尖沙咀', detail: '的士约 40 分钟，HK$230–260/车。' },
-            { slot: '晚上', title: '尖沙咀', detail: '茶餐厅或烧味晚餐；星光大道看 20:00 的幻彩咏香江。' },
+            { slot: '晚上', title: '尖沙咀', img: 'harbour', detail: '茶餐厅或烧味晚餐；星光大道看 20:00 的幻彩咏香江。' },
             { slot: '晚上', title: '返程', detail: '尖东 → 红磡 → 东铁 → 罗湖，约 50 分钟，HK$39/人；过关回深圳。' },
           ],
         },
@@ -55,12 +58,12 @@ export const GUIDE = {
         {
           t: 'timeline',
           items: [
-            { slot: '上午', title: '小梅沙', detail: '880 米新月沙滩，重建后水清沙细（¥50/人）。冬季不下水，踩沙、拍照、坐着看海。' },
+            { slot: '上午', title: '小梅沙', img: 'xiaomeisha', ai: true, detail: '880 米新月沙滩，重建后水清沙细（¥50/人）。冬季不下水，踩沙、拍照、坐着看海。' },
             { slot: '上午', title: '海滨栈道 小梅沙 → 背仔角', detail: '2.5km，约 50 分钟，平缓无爬升。左边山、右边海，是深圳最好走的一段海岸栈道。' },
-            { slot: '中午', title: '背仔角红白灯塔', detail: '栈道尽头，礁石 + 果冻海，免费、免预约。旁边沙滩已围合封闭，只能走栈道和灯塔平台。' },
+            { slot: '中午', title: '背仔角红白灯塔', img: 'beizaijiao', ai: true, detail: '栈道尽头，礁石 + 果冻海，免费、免预约。旁边沙滩已围合封闭，只能走栈道和灯塔平台。' },
             { slot: '中午', title: '望海图书馆', detail: '落地窗看海，有洗手间、热水、简餐咖啡——栈道中途唯一的补给点。' },
-            { slot: '下午', title: '欢乐港湾', detail: '海边散步、喝咖啡；摩天轮可选（¥100）。' },
-            { slot: '傍晚', title: '西湾红树林公园', detail: '看日落、红树林、候鸟、远眺深中通道，免费，几乎不用走路。' },
+            { slot: '下午', title: '欢乐港湾', img: 'bayglory', ai: true, detail: '海边散步、喝咖啡；摩天轮可选（¥100）。' },
+            { slot: '傍晚', title: '西湾红树林公园', img: 'mangrove', detail: '看日落、红树林、候鸟、远眺深中通道，免费，几乎不用走路。' },
             { slot: '晚上', title: '壹方城', detail: '宝安最大的商场，室内吃饭不用吹风。' },
           ],
         },
@@ -125,6 +128,10 @@ export const GUIDE = {
             ['皇岗', '24 小时', '深夜备用'],
           ],
         },
+        {
+          t: 'cards',
+          items: [{ img: 'luohu', title: '罗湖口岸联检大楼', text: '过关就在这里，东铁罗湖站与口岸相连。' }],
+        },
         { t: 'map', src: MAP('port-street.svg'), alt: '罗湖口岸地面街区示意图', caption: '车停哪、早饭吃哪、从哪个口过关' },
         { t: 'map', src: MAP('port-indoor.svg'), alt: '罗湖口岸楼内过关动线', caption: '楼内动线：过关 8–15 分钟 + 走到站台 6 分钟 ≈ 20 分钟' },
         { t: 'h', text: '深圳段停车' },
@@ -167,6 +174,17 @@ export const GUIDE = {
         },
         { t: 'h', text: '值得停下来看的地方' },
         {
+          t: 'cards',
+          items: [
+            { img: 'popinchau', title: '破边洲', text: '六角柱崖壁，支线往返 2km，最后 300m 手脚并用。' },
+            { img: 'longke', title: '浪茄湾', text: '白沙滩、清水，一带零补给。' },
+            { img: 'trail', title: '麦理浩径', text: '西贡东郊野公园的标距柱，全程单向不回头。' },
+            { img: 'saiwan', title: '西湾', text: '士多 + 月牙滩，可以歇脚。' },
+            { img: 'harbour', title: '维港夜景', text: '每晚 20:00 有幻彩咏香江。' },
+            { img: 'stars', title: '星光大道', text: '尖沙咀海边步道，看维港最方便的位置。' },
+          ],
+        },
+        {
           t: 'ul',
           items: [
             '破边洲：六角柱崖壁，支线往返 2km。恐高可以在标尖角观景台止步，同样出片。',
@@ -191,6 +209,14 @@ export const GUIDE = {
       label: '美食',
       blocks: [
         {
+          t: 'cards',
+          items: [
+            { img: 'cha', title: '茶餐厅', text: '走完山路最稳的一餐，份量大、偏油。' },
+            { img: 'milktea', title: '奶茶 / 冻柠茶', text: '记得说“少甜”。' },
+            { img: 'siumei', title: '烧味', text: '叉烧、烧肉配饭，尖沙咀到处都有。' },
+          ],
+        },
+        {
           t: 'table',
           head: ['餐次', '地点', '人均', '要点'],
           rows: [
@@ -214,6 +240,13 @@ export const GUIDE = {
       id: 'shopping',
       label: '购物',
       blocks: [
+        {
+          t: 'cards',
+          items: [
+            { img: 'k11', title: 'K11 MUSEA', text: '尖东站 J 出口直连，出闸就进商场。' },
+            { img: 'harbourcity', title: '海港城', text: '尖沙咀老牌商场，品牌齐全。' },
+          ],
+        },
         {
           t: 'ul',
           items: [

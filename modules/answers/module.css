@@ -1,0 +1,31 @@
+/* 模块样式：类名一律加 an- 前缀，只用 core.css 的变量 */
+.an{display:grid;gap:16px;justify-items:center;text-align:center}
+.an-q{width:min(100%,440px);padding:10px 16px;border:3px solid var(--ink);border-radius:999px;background:var(--sky-ll);color:var(--ink);font:inherit;font-size:14px;text-align:center}
+.an-q::placeholder{color:var(--muted)}
+
+.an-book{position:relative;width:min(100%,300px);height:196px;perspective:900px;cursor:pointer}
+.an-cover,.an-page{position:absolute;inset:0;display:grid;place-content:center;gap:6px;padding:16px;border:3px solid var(--ink);border-radius:12px;backface-visibility:hidden}
+.an-cover{z-index:2;background:linear-gradient(135deg,#8ad6ff,#3fa6ee);color:#fff;box-shadow:0 6px 0 var(--ink);transform-origin:left center;transition:transform .48s ease}
+.an-cover b{font-size:28px;font-weight:900;letter-spacing:.24em}
+.an-cover span{font-size:12px;font-weight:700;opacity:.95}
+.an-page{background:#fff;box-shadow:0 6px 0 var(--ink)}
+.an-book:hover .an-cover{transform:rotateY(-18deg)}
+.an-book.flipping .an-cover{transform:rotateY(-95deg)}
+.an-book.open .an-cover{transform:rotateY(-170deg)}
+.an-book.open .an-page{animation:an-pop .35s ease-out}
+.an-no{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.an-answer{margin:0;font-size:21px;font-weight:900;line-height:1.4}
+.an-note{margin:0;font-size:12px;font-weight:700;color:var(--sky-d)}
+@keyframes an-pop{from{transform:scale(.96);opacity:.4}}
+
+.an-btn{padding:8px 22px;font-size:14px}
+.an-hist{width:min(100%,440px);font-size:12px;color:var(--muted)}
+.an-hist-title{margin:0 0 6px}
+.an-hist ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.an-hist li{padding:5px 10px;border:2px dashed var(--sky-l);border-radius:8px;background:#fff;color:var(--ink);text-align:left;overflow-wrap:anywhere}
+.an-clear{margin-top:8px;padding:2px 12px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:12px;font-weight:700}
+.an-clear:hover{background:var(--sky-ll)}
+@media (prefers-reduced-motion:reduce){
+  .an-cover{transition:none}
+  .an-book.open .an-page{animation:none}
+}

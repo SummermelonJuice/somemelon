@@ -23,7 +23,7 @@ const walk = async dir => {
 const gz = async file => zlib.gzipSync(await readFile(file)).length;
 
 console.log('\n[1/5] 构建产物');
-for (const f of ['index.html', '404.html', 'apps/index.html', 'blog/index.html', 'blog/index.json', 'rss.xml', 'sitemap.xml', 'assets/css/core.css', 'js/core.js', 'js/shell.js', 'js/registry.js']) {
+for (const f of ['index.html', '404.html', 'apps/index.html', 'blog/index.html', 'guides/index.html', 'blog/index.json', 'rss.xml', 'sitemap.xml', 'assets/css/core.css', 'js/core.js', 'js/shell.js', 'js/registry.js', 'js/guides.js', 'js/guide-page.js']) {
   existsSync(path.join(ROOT, f)) ? ok(f) : bad(`缺少文件 ${f}`);
 }
 
@@ -44,6 +44,7 @@ try {
 console.log('\n[3/5] 死链与资源引用');
 const htmlFiles = [path.join(ROOT, 'index.html'), path.join(ROOT, '404.html'), path.join(ROOT, 'apps/index.html'), path.join(ROOT, 'blog/index.html')];
 if (existsSync(path.join(ROOT, 'blog/posts'))) htmlFiles.push(...(await walk(path.join(ROOT, 'blog/posts'))).filter(f => f.endsWith('.html')));
+if (existsSync(path.join(ROOT, 'guides'))) htmlFiles.push(...(await walk(path.join(ROOT, 'guides'))).filter(f => f.endsWith('.html')));
 let linkCount = 0;
 for (const file of htmlFiles) {
   const src = await readFile(file, 'utf8');
@@ -59,7 +60,7 @@ for (const file of htmlFiles) {
 }
 ok(`检查 ${htmlFiles.length} 个页面，${linkCount} 个内部引用`);
 
-console.log('\n[4/5] 模块注册表');
+console.log('\n[4/5] 模块注册表与攻略契约');
 const regSrc = await readFile(path.join(ROOT, 'js/registry.js'), 'utf8');
 const targets = [...regSrc.matchAll(/new URL\('([^']+)'/g)].map(m => m[1]);
 if (!targets.length) warns.push('注册表为空（当前没有任何模块）');
@@ -74,6 +75,25 @@ for (const rel of targets) {
     else { ids.add(mod.id); ok(`${mod.id} — ${mod.title}`); }
   } catch (e) {
     warns.push(`模块无法在 Node 中加载（若依赖浏览器 API 可忽略）：${rel} — ${e.message}`);
+  }
+}
+
+// 攻略契约：guides/<目录>/index.html + guide.js（默认导出 id/title/mount）
+const guidesDir = path.join(ROOT, 'guides');
+if (existsSync(guidesDir)) {
+  for (const dir of await readdir(guidesDir, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const base = path.join(guidesDir, dir.name);
+    const entry = path.join(base, 'guide.js');
+    if (!existsSync(path.join(base, 'index.html'))) bad(`攻略 ${dir.name} 缺少 index.html`);
+    if (!existsSync(entry)) { bad(`攻略 ${dir.name} 缺少 guide.js`); continue; }
+    try {
+      const mod = (await import(pathToFileUrl(entry))).default;
+      if (!mod?.id || !mod?.title || typeof mod?.mount !== 'function') bad(`攻略契约不完整（需 id/title/mount）：${dir.name}`);
+      else ok(`攻略 ${dir.name} — ${mod.title}`);
+    } catch (e) {
+      warns.push(`攻略无法在 Node 中加载：${dir.name} — ${e.message}`);
+    }
   }
 }
 
@@ -100,6 +120,26 @@ if (existsSync(path.join(ROOT, 'modules'))) {
     codeSize <= BUDGET.module ? ok(`模块 ${dir.name} 代码 ${kb(codeSize)} / ${kb(BUDGET.module)}`) : bad(`模块 ${dir.name} 代码超预算 ${kb(codeSize)}`);
     if (assets.length) {
       assetSize <= BUDGET.asset ? ok(`模块 ${dir.name} 素材 ${kb(assetSize)} / ${kb(BUDGET.asset)}`) : bad(`模块 ${dir.name} 素材超预算 ${kb(assetSize)}`);
+    }
+  }
+}
+
+// 攻略体积：代码按 gzip 算，图片按原始字节算（图片本身已压缩，gzip 无意义）
+if (existsSync(guidesDir)) {
+  const GUIDE_BUDGET = { code: 20 * 1024, image: 1500 * 1024, single: 260 * 1024 };
+  for (const dir of await readdir(guidesDir, { withFileTypes: true })) {
+    if (!dir.isDirectory()) continue;
+    const files = await walk(path.join(guidesDir, dir.name));
+    const codeSize = await sumGz(files.filter(f => CODE_EXT.has(path.extname(f))));
+    codeSize <= GUIDE_BUDGET.code ? ok(`攻略 ${dir.name} 代码 ${kb(codeSize)} / ${kb(GUIDE_BUDGET.code)}`) : bad(`攻略 ${dir.name} 代码超预算 ${kb(codeSize)}`);
+    const images = files.filter(f => ASSET_EXT.has(path.extname(f)) && f.includes(`${path.sep}img${path.sep}`));
+    const total = (await Promise.all(images.map(async f => (await stat(f)).size))).reduce((a, b) => a + b, 0);
+    images.length
+      ? (total <= GUIDE_BUDGET.image ? ok(`攻略 ${dir.name} 图片 ${images.length} 张 ${kb(total)} / ${kb(GUIDE_BUDGET.image)}`) : bad(`攻略 ${dir.name} 图片总量超预算 ${kb(total)}`))
+      : warns.push(`攻略 ${dir.name} 没有图片`);
+    for (const f of images) {
+      const size = (await stat(f)).size;
+      if (size > GUIDE_BUDGET.single) bad(`图片过大 ${path.relative(ROOT, f)} ${kb(size)}`);
     }
   }
 }
