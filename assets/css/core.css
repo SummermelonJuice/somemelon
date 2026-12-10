@@ -102,14 +102,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .p-answers{grid-column:span 7;transform:rotate(-.4deg)}
 .p-apps{grid-column:span 12}
 
-/* ---------- 攻略卡片 ---------- */
-.guide-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:14px}
-.guide-card{display:flex;gap:14px;align-items:stretch;padding:12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);transition:transform .15s,box-shadow .15s}
+/* ---------- 攻略列表：一栏一个横向长条，攻略多了也整齐 ---------- */
+.guide-grid{display:grid;gap:14px}
+.guide-card{display:flex;gap:16px;align-items:stretch;padding:12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);transition:transform .15s,box-shadow .15s}
 .guide-card:hover{transform:translate(-2px,-3px);box-shadow:6px 6px 0 var(--sky)}
-.guide-card img{flex:0 0 clamp(130px,30%,240px);width:clamp(130px,30%,240px);min-height:120px;object-fit:cover;border:2px solid var(--ink);border-radius:10px;background:var(--sky-ll)}
+.guide-card img{flex:0 0 clamp(140px,30%,300px);width:clamp(140px,30%,300px);min-height:150px;object-fit:cover;border:2px solid var(--ink);border-radius:10px;background:var(--sky-ll)}
 .guide-card-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
-.guide-card b{display:block;font-size:17px;font-weight:900;line-height:1.35;color:var(--ink)}
-.guide-card p{margin:4px 0 10px;font-size:13px;color:#5b6b7d}
+.guide-card b{display:block;font-size:18px;font-weight:900;line-height:1.35;color:var(--ink)}
+.guide-card p{margin:4px 0 8px;font-size:13px;color:#5b6b7d}
+.guide-meta{margin:0 0 8px;font-family:var(--mono);font-size:12px;color:var(--muted)}
 .guide-card-foot{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:auto}
 .guide-card-foot .tag{margin-right:0}
 .guide-go{margin-left:auto;font-size:13px;font-weight:900;color:var(--sky-d)}
@@ -139,7 +140,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- 状态卡 ---------- */
 .status-list{display:grid;gap:10px;margin:0}
 .status-list div{display:flex;gap:10px;align-items:center;padding:10px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--sky-ll)}
-.status-list dt{flex:none;font-size:12px;font-weight:900;padding:1px 8px;border-radius:999px;background:#fff;border:2px solid var(--ink)}
+.status-list dt{flex:none;display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:900;padding:1px 8px;border-radius:999px;background:#fff;border:2px solid var(--ink)}
+.status-list dt svg{width:14px;height:14px;stroke:var(--sky-d);fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .status-list dd{margin:0;font-size:14px;font-weight:700}
 
 /* ---------- 页脚 ---------- */

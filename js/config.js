@@ -5,7 +5,7 @@ export const SITE = {
   author: 'melon king',
   desc: '欢迎来到瓜田，我是瓜王。',
   // 部署后改成你的正式域名；本地构建可用环境变量 SITE_URL 覆盖
-  url: (globalThis.process?.env?.SITE_URL || 'https://somemelon.pages.dev').replace(/\/$/, ''),
+  url: (globalThis.process?.env?.SITE_URL || 'https://somemelon.melon-king.workers.dev').replace(/\/$/, ''),
   since: 2026,
 };
 
@@ -17,10 +17,10 @@ export const NAV = [
   { label: '应用', href: '/apps/' },
 ];
 
-// 首页「状态卡」：手写，不联网。改成你自己的就行
+// 首页「状态卡」：手写，不联网。icon 可选 tv / music / game / food
 export const STATUS = [
-  { label: '最近在追', value: 'Code Geass 反叛的鲁鲁修' },
-  { label: '最近在听', value: '《无人的海边》— 霓虹花园' },
-  { label: '最近在玩', value: '影之刃零' },
-  { label: '最近想吃', value: '啫啫煲' },
+  { label: '最近在追', value: 'Code Geass 反叛的鲁鲁修', icon: 'tv' },
+  { label: '最近在听', value: '《无人的海边》— 霓虹花园', icon: 'music' },
+  { label: '最近在玩', value: '影之刃零', icon: 'game' },
+  { label: '最近想吃', value: '啫啫煲', icon: 'food' },
 ];

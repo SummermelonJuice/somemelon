@@ -38,6 +38,7 @@ export function guideCard(g, h) {
     h('div', { class: 'guide-card-body' },
       h('b', {}, g.title),
       h('p', {}, g.desc),
+      g.meta ? h('p', { class: 'guide-meta' }, g.meta) : null,
       h('div', { class: 'guide-card-foot' },
         ...g.tags.map(t => h('span', { class: 'tag' }, t)),
         h('span', { class: 'guide-go' }, '看攻略 →'))));
