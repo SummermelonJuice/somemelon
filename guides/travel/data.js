@@ -11,7 +11,7 @@ export const GUIDE = {
   intro:
     '第一天走香港最漂亮的山海线：从万宜水库东坝出发，一路穿到西湾亭坐村巴出西贡，晚上在尖沙咀看维港；第二天在深圳走海岸栈道、看日落收尾。全程不走回头路，真正必须卡住的只有一趟 18:00 收班的村巴。',
   cover: IMG('cover.webp'),
-  credits: '照片来自 Wikimedia Commons（CC BY-SA 等授权，详见 CREDITS.md）；标注「示意图」的三张为 AI 生成，非实景。',
+  credits: '配图由 Wikimedia Commons 的自由授权照片经 AI 日漫化重绘（已去除人物与水印，授权与来源见 CREDITS.md）；标注「示意图」的三张为 AI 生成，非实景。',
   tabs: [
     {
       id: 'route',

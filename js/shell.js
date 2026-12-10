@@ -36,7 +36,8 @@ function renderFooter() {
   const span = year > SITE.since ? `${SITE.since}–${year}` : `${year}`;
   host.replaceChildren(
     h('p', {}, `© ${span} ${SITE.name} · ${SITE.author}`),
-    h('p', {}, SITE.desc, ' · ', h('a', { href: '/rss.xml' }, 'RSS'), ' · 本站无 Cookie、无追踪')
+    h('p', {}, SITE.desc, ' · ', h('a', { href: '/rss.xml' }, 'RSS'), ' · 本站无 Cookie、无追踪'),
+    h('p', { class: 'footer-note' }, '站内插画与人物为 AI 生成')
   );
 }
 
@@ -174,6 +175,38 @@ async function initInlineModules() {
   });
 }
 
+/* ---------- 看板娘 ---------- */
+const GREETINGS = [
+  '欢迎来到瓜田～',
+  '今天也要好好吃饭哦。',
+  '攻略都放在「攻略」里啦。',
+  '抽支签再走吧？',
+  '答案书知道一切（大概）。',
+  '点我可以换一句。',
+];
+
+function initMascot() {
+  if ($('.mascot')) return;
+  const say = h('p', { class: 'mascot-say', 'aria-live': 'polite' });
+  let i = 0;
+  let timer;
+  const show = () => {
+    say.textContent = GREETINGS[i];
+    say.classList.add('on');
+    clearTimeout(timer);
+    timer = setTimeout(() => say.classList.remove('on'), 6000);
+  };
+  const next = () => { i = (i + 1) % GREETINGS.length; show(); };
+  const img = h('img', {
+    src: '/assets/img/mascot.webp', alt: '看板娘', width: 468, height: 560,
+    role: 'button', tabindex: '0', 'aria-label': '看板娘，点一下换一句话',
+    onclick: next,
+    onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } },
+  });
+  document.body.append(h('div', { class: 'mascot' }, say, img));
+  setTimeout(show, 1200);
+}
+
 onReady(() => {
   renderNav();
   renderFooter();
@@ -181,4 +214,5 @@ onReady(() => {
   initPost();
   initFun();
   initInlineModules();
+  initMascot();
 });

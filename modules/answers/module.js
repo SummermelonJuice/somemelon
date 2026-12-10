@@ -81,10 +81,15 @@ export default {
       page);
     const hist = h('div', { class: 'an-hist' });
     const btn = h('button', { class: 'btn an-btn', type: 'button', onclick: flip },
-      store.get('answers:hist', []).length ? '再翻一次' : '翻开看看');
+      readHist().length ? '再翻一次' : '翻开看看');
+
+    function readHist() {
+      const list = store.get('answers:hist', []);
+      return Array.isArray(list) ? list : [];
+    }
 
     function renderHist() {
-      const list = store.get('answers:hist', []);
+      const list = readHist();
       hist.replaceChildren(
         ...(list.length
           ? [
@@ -113,7 +118,7 @@ export default {
         );
         book.classList.remove('flipping');
         book.classList.add('open');
-        const list = store.get('answers:hist', []);
+        const list = readHist();
         list.unshift({ q: input.value.trim().slice(0, 60), t: a.text });
         store.set('answers:hist', list.slice(0, MAX_HIST));
         btn.textContent = '再翻一次';

@@ -25,8 +25,12 @@ export default {
   mount(el, { store, h, reducedMotion }) {
     const today = new Date().toISOString().slice(0, 10);
     const key = `omikuji:${today}`;
-    const state = store.get(key, { draws: [] });
-    if (!Array.isArray(state.draws)) state.draws = [];
+    // 兼容旧版数据（旧版存的是数字），并过滤掉非法签号
+    const saved = store.get(key, null);
+    const state = {
+      draws: (saved && Array.isArray(saved.draws) ? saved.draws : [])
+        .filter(i => Number.isInteger(i) && i >= 0 && i < FORTUNES.length),
+    };
     let shaking = false;
 
     const slip = (f, n) =>

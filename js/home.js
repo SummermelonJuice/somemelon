@@ -1,8 +1,7 @@
-// 首页：状态卡、最新文章、模块入口
+// 首页：攻略入口、状态卡、最新文章（御神签与答案书由 shell.js 的内联模块机制挂载）
 import { $, h, onReady, SITE_ROOT } from './core.js';
 import { STATUS } from './config.js';
 import { guides, guideCard } from './guides.js';
-import { loadModules } from './registry.js';
 
 onReady(async () => {
   const guidesEl = $('[data-guides]');
@@ -33,17 +32,5 @@ onReady(async () => {
     } catch {
       postsEl.replaceChildren(h('p', { class: 'muted' }, '文章加载失败。'));
     }
-  }
-
-  const appsEl = $('[data-apps]');
-  if (appsEl) {
-    const mods = await loadModules();
-    appsEl.replaceChildren(
-      ...mods.map(m =>
-        h('a', { class: 'app-card', href: `/apps/#/apps/${m.id}` },
-          h('img', { src: m.icon, alt: '', width: 44, height: 44 }),
-          h('div', {}, h('b', {}, m.title), h('span', {}, m.desc || '')))),
-      ...(mods.length ? [] : [h('p', { class: 'muted' }, '还没有模块。')])
-    );
   }
 });
