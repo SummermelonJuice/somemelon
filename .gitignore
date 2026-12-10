@@ -2,3 +2,6 @@ node_modules/
 .workbuddy/
 .DS_Store
 Thumbs.db
+
+# 含个人隐私的原始资料，不进公开仓库
+docs/travel-HK.md

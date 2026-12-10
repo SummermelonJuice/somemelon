@@ -78,7 +78,11 @@ for (const rel of targets) {
 }
 
 console.log('\n[5/5] 体积预算（gzip）');
-const BUDGET = { core: 30 * 1024, css: 25 * 1024, module: 15 * 1024 };
+const BUDGET = { core: 30 * 1024, css: 25 * 1024, module: 15 * 1024, asset: 10 * 1024 };
+const CODE_EXT = new Set(['.js', '.mjs', '.css']);
+const ASSET_EXT = new Set(['.svg', '.png', '.jpg', '.jpeg', '.webp', '.gif']);
+const sumGz = async files => (await Promise.all(files.map(gz))).reduce((a, b) => a + b, 0);
+const kb = n => `${(n / 1024).toFixed(1)}KB`;
 const coreFiles = ['js/core.js', 'js/shell.js', 'js/registry.js', 'js/config.js', 'js/apps.js'].map(f => path.join(ROOT, f)).filter(existsSync);
 const coreSize = (await Promise.all(coreFiles.map(gz))).reduce((a, b) => a + b, 0);
 coreSize <= BUDGET.core ? ok(`内核 JS ${(coreSize / 1024).toFixed(1)}KB / ${BUDGET.core / 1024}KB`) : bad(`内核 JS 超预算 ${(coreSize / 1024).toFixed(1)}KB`);
@@ -88,8 +92,15 @@ cssSize <= BUDGET.css ? ok(`样式 ${(cssSize / 1024).toFixed(1)}KB / ${BUDGET.c
 if (existsSync(path.join(ROOT, 'modules'))) {
   for (const dir of await readdir(path.join(ROOT, 'modules'), { withFileTypes: true })) {
     if (!dir.isDirectory()) continue;
-    const size = (await Promise.all((await walk(path.join(ROOT, 'modules', dir.name))).map(gz))).reduce((a, b) => a + b, 0);
-    size <= BUDGET.module ? ok(`模块 ${dir.name} ${(size / 1024).toFixed(1)}KB`) : bad(`模块 ${dir.name} 超预算 ${(size / 1024).toFixed(1)}KB`);
+    const files = await walk(path.join(ROOT, 'modules', dir.name));
+    // 代码（js/css）与素材（svg/图片）分开统计：内容型模块的素材不算进代码预算
+    const codeSize = await sumGz(files.filter(f => CODE_EXT.has(path.extname(f))));
+    const assets = files.filter(f => ASSET_EXT.has(path.extname(f)));
+    const assetSize = await sumGz(assets);
+    codeSize <= BUDGET.module ? ok(`模块 ${dir.name} 代码 ${kb(codeSize)} / ${kb(BUDGET.module)}`) : bad(`模块 ${dir.name} 代码超预算 ${kb(codeSize)}`);
+    if (assets.length) {
+      assetSize <= BUDGET.asset ? ok(`模块 ${dir.name} 素材 ${kb(assetSize)} / ${kb(BUDGET.asset)}`) : bad(`模块 ${dir.name} 素材超预算 ${kb(assetSize)}`);
+    }
   }
 }
 

@@ -1,0 +1,95 @@
+<svg viewBox="0 0 680 600" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="东坝到西湾亭穿越示意图">
+    <defs>
+      <marker id="arrT" markerUnits="userSpaceOnUse" markerWidth="13" markerHeight="13"
+              refX="11" refY="6.5" orient="auto">
+        <path d="M0 1.5 L11 6.5 L0 11.5 z" fill="#0d9488"/>
+      </marker>
+      <marker id="arrO" markerUnits="userSpaceOnUse" markerWidth="12" markerHeight="12"
+              refX="10" refY="6" orient="auto">
+        <path d="M0 1.5 L10 6 L0 10.5 z" fill="#f97316"/>
+      </marker>
+      <pattern id="cols" width="9" height="9" patternUnits="userSpaceOnUse">
+        <rect width="9" height="9" fill="#f2e6c8"/>
+        <path d="M0 9 L9 0" stroke="#d8bf88" stroke-width="1.4"/>
+      </pattern>
+    </defs>
+
+    <rect width="680" height="600" fill="#bfe0f2"/>
+    <path d="M0,0 L400,0 L398,104 L414,192 L444,292 L466,350 L470,392 L436,400 L392,406
+             L344,432 L296,470 L240,512 L196,500 L150,470 L100,442 L50,428 L0,424 Z"
+          fill="#e9f4ea" stroke="#9fc4d6" stroke-width="1.6"/>
+    <text x="58" y="58" font-size="11" fill="#8fae96" letter-spacing="2">西貢東郊野公園</text>
+
+    <!-- 万宜水库 -->
+    <path d="M52,110 C130,80 238,76 308,98 C338,108 350,128 352,158 L354,318
+             C352,346 318,362 270,366 C192,372 112,346 74,306 C52,282 44,226 46,176 Z"
+          fill="#a8d8ee" stroke="#ffffff" stroke-width="3"/>
+    <text x="176" y="250" font-size="17" fill="#2b6f94" font-weight="700" letter-spacing="2">万宜水库</text>
+    <text x="176" y="270" font-size="10" fill="#5b8fa8">High Island Reservoir</text>
+
+    <!-- 东坝 -->
+    <path d="M352,140 L368,148 L368,330 L354,324 Z" fill="#ffffff" stroke="#8fb4c9" stroke-width="1.6"/>
+
+    <!-- 起点 -->
+    <circle cx="360" cy="196" r="10" fill="#0d9488" stroke="#ffffff" stroke-width="2.6"/>
+    <text x="344" y="184" font-size="15" font-weight="800" fill="#0f766e" text-anchor="end">东坝</text>
+    <text x="344" y="166" font-size="10.5" fill="#3d7d74" text-anchor="end">起点</text>
+
+    <!-- 破边洲 -->
+    <ellipse cx="486" cy="140" rx="30" ry="20" fill="url(#cols)" stroke="#c9a961" stroke-width="1.6"/>
+    <text x="530" y="126" font-size="14" font-weight="700" fill="#8a6d2f">破边洲</text>
+    <text x="530" y="143" font-size="10" fill="#a08a5a">六角柱崖壁</text>
+    <text x="530" y="158" font-size="10" fill="#a08a5a">往返 2km · 1.5–2h</text>
+    <path d="M364,180 L402,162 L448,148 L462,142" fill="none" stroke="#f97316"
+          stroke-width="3.4" stroke-dasharray="9 6" stroke-linecap="round" marker-end="url(#arrO)"/>
+    <text x="386" y="206" font-size="10" font-weight="700" fill="#c2410c">看队决定</text>
+
+    <!-- 浪茄湾 -->
+    <path d="M398,398 C428,372 480,370 504,398 C478,420 428,424 398,398 Z"
+          fill="#f7ecc9" stroke="#e0cf9a" stroke-width="1.5"/>
+    <circle cx="432" cy="396" r="7" fill="#ffffff" stroke="#0d9488" stroke-width="2.4"/>
+    <text x="504" y="452" font-size="13.5" font-weight="800" fill="#8a7434">浪茄湾</text>
+    <text x="504" y="468" font-size="10" fill="#a08a5a">白沙滩 · 无补给</text>
+
+    <!-- 主线 -->
+    <path d="M366,228 L392,300 L424,374" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+    <path d="M424,412 L378,446 L320,472 L244,498" fill="none" stroke="#0d9488" stroke-width="4" stroke-linecap="round"/>
+    <path d="M204,502 L160,462 L96,404" fill="none" stroke="#0d9488" stroke-width="4"
+          stroke-linecap="round" marker-end="url(#arrT)"/>
+
+    <!-- 西湾山 -->
+    <path d="M276,436 L306,402 L336,436 Z" fill="#dfeae0" stroke="#9db6a0" stroke-width="1.4"/>
+    <text x="306" y="454" font-size="11.5" font-weight="700" fill="#3f5a45" text-anchor="middle">西湾山 314m</text>
+
+    <!-- 西湾 -->
+    <path d="M176,516 C202,494 250,492 272,516 C246,536 202,538 176,516 Z"
+          fill="#f7ecc9" stroke="#e0cf9a" stroke-width="1.5"/>
+    <circle cx="224" cy="500" r="7" fill="#d97706" stroke="#ffffff" stroke-width="2.2"/>
+    <text x="224" y="558" font-size="13.5" font-weight="800" fill="#a16207" text-anchor="middle">西湾</text>
+    <text x="224" y="573" font-size="10" fill="#a16207" text-anchor="middle">🍜 士多 · 月牙滩</text>
+
+    <!-- 吹筒坳 -->
+    <circle cx="160" cy="462" r="7" fill="#ffffff" stroke="#94a3b8" stroke-width="2.2"/>
+    <text x="146" y="430" font-size="11.5" font-weight="700" fill="#475569" text-anchor="end">吹筒坳</text>
+    <text x="146" y="445" font-size="9.5" fill="#7b8fa1" text-anchor="end">岔路</text>
+
+    <!-- 西湾亭 -->
+    <circle cx="96" cy="404" r="10" fill="#0d9488" stroke="#ffffff" stroke-width="2.6"/>
+    <text x="112" y="392" font-size="15" font-weight="800" fill="#0f766e">西湾亭</text>
+    <text x="112" y="374" font-size="10.5" fill="#3d7d74">终点 · NR29 村巴</text>
+
+    <!-- 指北针 -->
+    <g transform="translate(640,44)">
+      <circle r="20" fill="#ffffff" stroke="#9ec0d2" stroke-width="1.6"/>
+      <path d="M0,-13 L5,3 L0,-1 L-5,3 Z" fill="#dc2626"/>
+      <text x="0" y="12" font-size="9" fill="#4a6478" text-anchor="middle" font-weight="700">N</text>
+    </g>
+
+    <!-- 比例尺 -->
+    <g transform="translate(520,556)">
+      <rect x="0" y="0" width="56" height="5" fill="#41556b"/>
+      <rect x="56" y="0" width="56" height="5" fill="#ffffff" stroke="#41556b" stroke-width="1"/>
+      <text x="0" y="17" font-size="9.5" fill="#41556b">0</text>
+      <text x="88" y="17" font-size="9.5" fill="#41556b">约 1km</text>
+    </g>
+  </svg>

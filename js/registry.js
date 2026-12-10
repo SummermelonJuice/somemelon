@@ -3,6 +3,7 @@
 
 export const modules = [
   () => import(new URL('../modules/omikuji/module.js', import.meta.url).href),
+  () => import(new URL('../modules/travel/module.js', import.meta.url).href),
 ];
 
 let cache = null;

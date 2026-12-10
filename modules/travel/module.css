@@ -1,0 +1,55 @@
+/* 模块样式：类名一律加 tv- 前缀，只用 core.css 的变量 */
+.tv{max-width:100%}
+.tv-head{margin-bottom:14px}
+.tv-title{margin:0;font-size:22px;font-weight:900;line-height:1.3}
+.tv-sub{margin:2px 0 10px;font-size:14px;font-weight:800;color:var(--sky-d)}
+.tv-chips{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.tv-chip{padding:1px 10px;border:2px solid var(--ink);border-radius:999px;background:var(--sky-l);font-size:12px;font-weight:800}
+.tv-intro{margin:0;font-size:14px;color:#5b6b7d}
+
+.tv-tabs{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;position:sticky;top:70px;z-index:5;padding:8px 0;background:var(--panel)}
+.tv-tab{padding:5px 14px;border:2px solid var(--ink);border-radius:999px;background:#fff;font-size:13px;font-weight:800;color:var(--ink)}
+.tv-tab:hover{background:var(--sky-ll)}
+.tv-tab[aria-selected="true"]{background:var(--sky);color:#fff;box-shadow:0 3px 0 var(--ink)}
+
+.tv-body{display:grid;gap:12px}
+.tv-h{margin:10px 0 0;padding:4px 12px;border-left:6px solid var(--sky);background:linear-gradient(90deg,var(--sky-ll),transparent);font-size:16px;font-weight:900}
+.tv-p{margin:0;font-size:14px}
+.tv-ul{margin:0;padding-left:20px;font-size:14px;display:grid;gap:6px}
+.tv-note{margin:0;font-size:12px;color:var(--muted)}
+
+.tv-table-wrap{overflow-x:auto;border:2px solid var(--ink);border-radius:10px}
+.tv-table{width:100%;border-collapse:collapse;font-size:13px;background:#fff}
+.tv-table th,.tv-table td{border:1px solid var(--line);padding:7px 9px;text-align:left;vertical-align:top}
+.tv-table th{background:var(--sky-ll);font-weight:800;white-space:nowrap}
+.tv-table tr:nth-child(even) td{background:#fafcff}
+
+.tv-timeline{list-style:none;margin:0;padding:0 0 0 14px;border-left:3px dashed var(--sky-l);display:grid;gap:12px}
+.tv-timeline li{position:relative;display:grid;gap:4px}
+.tv-timeline li::before{content:"";position:absolute;left:-22px;top:5px;width:11px;height:11px;border-radius:50%;background:var(--sky);border:2px solid var(--ink)}
+.tv-slot{justify-self:start;padding:0 8px;border:2px solid var(--ink);border-radius:999px;background:var(--lemon);font-size:11px;font-weight:900}
+.tv-tl-body b{font-size:14px}
+.tv-tl-body p{margin:2px 0 0;font-size:13px;color:#5b6b7d}
+
+.tv-steps{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:tv}
+.tv-steps li{counter-increment:tv;padding:10px 12px;border:2px solid var(--ink);border-radius:10px;background:#fff}
+.tv-steps li::before{content:counter(tv);display:inline-grid;place-items:center;width:20px;height:20px;margin-right:8px;border:2px solid var(--ink);border-radius:50%;background:var(--lemon);font-size:11px;font-weight:900;vertical-align:middle}
+.tv-steps b{font-size:14px}
+.tv-steps p{margin:4px 0 0;font-size:13px;color:#5b6b7d}
+
+.tv-callout{padding:10px 12px;border:2px solid var(--ink);border-left-width:6px;border-radius:10px;background:#fff}
+.tv-callout b{display:block;font-size:14px;margin-bottom:2px}
+.tv-callout p{margin:0;font-size:13px}
+.tv-key{border-left-color:var(--sky);background:var(--sky-ll)}
+.tv-warn{border-left-color:var(--pink);background:#fff6fa}
+.tv-tip{border-left-color:var(--mint);background:#f4fcf9}
+
+.tv-map{margin:0;padding:10px;border:2px solid var(--ink);border-radius:10px;background:#fff}
+.tv-map img{width:100%;height:auto;border-radius:6px}
+.tv-map figcaption{margin-top:6px;font-size:12px;color:var(--muted);text-align:center}
+
+@media (max-width:560px){
+  .tv-title{font-size:19px}
+  .tv-table{font-size:12px}
+  .tv-tabs{top:64px}
+}
