@@ -18,7 +18,7 @@ export const GUIDE = {
     '暴雪可能让 JR 停运、航班延误：买含延误险的旅游险，返程日预留 2 小时以上去机场',
   ],
   credits:
-    '配图由 Wikimedia Commons 的自由授权照片经 AI 日漫化重绘（已去除人物与水印），授权与来源见 CREDITS.md。',
+    '配图均由 Wikimedia Commons 的自由授权照片经 AI 日漫化重绘（已去除人物与水印），授权与来源见 CREDITS.md。',
   tabs: [
     {
       id: 'route',
@@ -44,7 +44,7 @@ export const GUIDE = {
           items: [
             { slot: '上午', title: '札幌站 → 小樽', detail: 'JR 函馆本线（750 円，约 35 分钟）。在南小樽站下车，一路下坡走进城，不走回头路。' },
             { slot: '上午', title: '堺町通', detail: '八音盒堂本馆（蒸汽钟整点报时）、北一哨子馆、六花亭、北菓楼（泡芙必吃）。', img: 'otaru-street' },
-            { slot: '中午', title: '三角市场海鲜丼', detail: '就在小樽站旁，滝波食堂 / 武田鲜鱼店，人均 2,000–3,000 円。11:30 前到基本不排队。', img: 'kaisendon' },
+            { slot: '中午', title: '三角市场海鲜丼', detail: '就在小樽站旁，滝波食堂 / 武田鲜鱼店，人均 2,000–3,000 円。11:30 前到基本不排队。' },
             { slot: '下午', title: 'LeTAO 本店二楼 Café', detail: '双层芝士蛋糕套餐，约 1,300 円。' },
             { slot: '下午', title: '小樽运河 + 浅草桥', detail: '白天拍砖墙仓库，16 点后煤气灯亮起看夜景。', img: 'otaru-canal' },
             { slot: '傍晚', title: 'JR 回札幌', detail: '约 35 分钟。' },

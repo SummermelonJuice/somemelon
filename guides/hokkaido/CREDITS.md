@@ -16,8 +16,3 @@
 | `img/ramen.webp` | Miso ramen (M) - Goemon Ramen Bar 2025-12-10.jpg | Andy Li | CC0 | [链接](https://commons.wikimedia.org/wiki/File:Miso_ramen_(M)_-_Goemon_Ramen_Bar_2025-12-10.jpg) |
 | `img/soupcurry.webp` | スープカレー Soup Curry.jpg | Otkoyg | CC BY-SA 4.0 | [链接](https://commons.wikimedia.org/wiki/File:%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BC_Soup_Curry.jpg) |
 | `img/jingisukan.webp` | Jingisukan at Asahi Beer Community Hall.jpg | mdid | CC BY 2.0 | [链接](https://commons.wikimedia.org/wiki/File:Jingisukan_at_Asahi_Beer_Community_Hall.jpg) |
-| `img/kaisendon.webp` | AI 生成的示意图（非实景） | — | — | — |
-
-## 说明
-
-`img/kaisendon.webp` 为 AI 生成的示意图（非实景照片）；其余图片均来自上表的自由授权照片，并经 AI 日漫化重绘（去除人物与水印）。

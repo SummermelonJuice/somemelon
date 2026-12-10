@@ -13,7 +13,7 @@ export const GUIDE = {
   id: 'hk-maclehose',
   img: IMG,
   cover: IMG('cover.webp'),
-  credits: '配图由 Wikimedia Commons 的自由授权照片经 AI 日漫化重绘（已去除人物与水印，授权与来源见 CREDITS.md）；标注「示意图」的三张为 AI 生成，非实景。',
+  credits: '配图均由 Wikimedia Commons 的自由授权照片经 AI 日漫化重绘（已去除人物与水印），授权与来源见 CREDITS.md。',
   tabs: [
     {
       id: 'route',
@@ -60,11 +60,11 @@ export const GUIDE = {
         {
           t: 'timeline',
           items: [
-            { slot: '上午', title: '小梅沙', img: 'xiaomeisha', ai: true, detail: '880 米新月沙滩，重建后水清沙细（¥50/人）。冬季不下水，踩沙、拍照、坐着看海。' },
+            { slot: '上午', title: '小梅沙', detail: '880 米新月沙滩，重建后水清沙细（¥50/人）。冬季不下水，踩沙、拍照、坐着看海。' },
             { slot: '上午', title: '海滨栈道 小梅沙 → 背仔角', detail: '2.5km，约 50 分钟，平缓无爬升。左边山、右边海，是深圳最好走的一段海岸栈道。' },
-            { slot: '中午', title: '背仔角红白灯塔', img: 'beizaijiao', ai: true, detail: '栈道尽头，礁石 + 果冻海，免费、免预约。旁边沙滩已围合封闭，只能走栈道和灯塔平台。' },
+            { slot: '中午', title: '背仔角红白灯塔', detail: '栈道尽头，礁石 + 果冻海，免费、免预约。旁边沙滩已围合封闭，只能走栈道和灯塔平台。' },
             { slot: '中午', title: '望海图书馆', detail: '落地窗看海，有洗手间、热水、简餐咖啡——栈道中途唯一的补给点。' },
-            { slot: '下午', title: '欢乐港湾', img: 'bayglory', ai: true, detail: '海边散步、喝咖啡；摩天轮可选（¥100）。' },
+            { slot: '下午', title: '欢乐港湾', detail: '海边散步、喝咖啡；摩天轮可选（¥100）。' },
             { slot: '傍晚', title: '西湾红树林公园', img: 'mangrove', detail: '看日落、红树林、候鸟、远眺深中通道，免费，几乎不用走路。' },
             { slot: '晚上', title: '壹方城', detail: '宝安最大的商场，室内吃饭不用吹风。' },
           ],

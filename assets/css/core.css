@@ -106,7 +106,7 @@ button{font:inherit;color:inherit;cursor:pointer}
 .guide-grid{display:grid;gap:14px}
 .guide-card{display:flex;gap:16px;align-items:stretch;padding:12px;border:3px solid var(--ink);border-radius:14px;background:#fff;color:var(--ink);transition:transform .15s,box-shadow .15s}
 .guide-card:hover{transform:translate(-2px,-3px);box-shadow:6px 6px 0 var(--sky)}
-.guide-card img{flex:0 0 clamp(140px,30%,300px);width:clamp(140px,30%,300px);min-height:150px;object-fit:cover;border:2px solid var(--ink);border-radius:10px;background:var(--sky-ll)}
+.guide-card img{flex:0 0 clamp(140px,30%,300px);width:clamp(140px,30%,300px);min-height:150px;object-fit:contain;background:var(--sky-ll);border:2px solid var(--ink);border-radius:10px}
 .guide-card-body{flex:1 1 auto;min-width:0;display:flex;flex-direction:column}
 .guide-card b{display:block;font-size:18px;font-weight:900;line-height:1.35;color:var(--ink)}
 .guide-card p{margin:4px 0 8px;font-size:13px;color:#5b6b7d}
@@ -194,8 +194,8 @@ button{font:inherit;color:inherit;cursor:pointer}
 /* ---------- 应用页横幅（纯色，不放人物） ---------- */
 .apps-banner{margin:22px 0 18px;padding:20px 22px;border:3px solid var(--ink);border-radius:16px;box-shadow:var(--shadow);
   background:linear-gradient(120deg,var(--sky-ll),#fff7fb)}
-.apps-banner-text h1{margin:0 0 2px;font-size:24px;font-weight:900}
-.apps-banner-text p{margin:0;font-size:13px;color:#5b6b7d}
+.apps-title{margin:0 0 8px}
+.apps-sub{margin:0;font-size:13px;color:#5b6b7d}
 
 /* ---------- 动效与降级 ---------- */
 .js [data-reveal]{opacity:0;transform:translateY(10px);transition:opacity .5s,transform .5s}

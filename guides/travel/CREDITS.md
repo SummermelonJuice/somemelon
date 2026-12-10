@@ -19,12 +19,3 @@
 | `img/k11.webp` | K11 Mall Exterior.jpg | Aabyedav | CC0 | [链接](https://commons.wikimedia.org/wiki/File:K11_Mall_Exterior.jpg) |
 | `img/harbourcity.webp` | Harbour City 31-12-2022.jpg | LN9267 | CC BY-SA 4.0 | [链接](https://commons.wikimedia.org/wiki/File:Harbour_City_31-12-2022.jpg) |
 | `img/mangrove.webp` | Mangrove Tree Park Shenzhen China (33554806342).jpg | Chris from Shenzhen, China | CC BY-SA 2.0 | [链接](https://commons.wikimedia.org/wiki/File:Mangrove_Tree_Park_Shenzhen_China_(33554806342).jpg) |
-## AI 生成示意图（非实景）
-
-以下三张为站内风格统一而生成的示意图，页面上已标注「示意图」，请勿当作实景照片参考：
-
-| 文件 | 说明 |
-|---|---|
-| `img/xiaomeisha.webp` | 小梅沙沙滩（示意） |
-| `img/beizaijiao.webp` | 背仔角灯塔（示意） |
-| `img/bayglory.webp` | 欢乐港湾摩天轮（示意） |

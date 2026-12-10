@@ -1,4 +1,4 @@
-// 模块：每日御神签 —— 每天最多三签，签文、宜忌、幸运小物、幸运色齐全
+// 模块：每日御神签 —— 神社风格签纸（竖排），每天最多三签
 // 契约：只依赖 core.js 公开 API；样式写在 module.css，由内核按需注入；失败只影响自己的容器
 const FORTUNES = [
   { rank: '大吉', text: '瓜田丰收，今天想做的事都会顺。', good: '写东西、表白、吃西瓜', bad: '熬夜', item: '冰镇西瓜', color: '天蓝' },
@@ -33,21 +33,30 @@ export default {
     };
     let shaking = false;
 
+    const tube = () =>
+      h('div', { class: `omikuji-tube${shaking ? ' is-shaking' : ''}` },
+        h('span', { class: 'omikuji-stick' }),
+        h('span', { class: 'omikuji-stick' }),
+        h('span', { class: 'omikuji-stick' }),
+        h('span', { class: 'omikuji-tube-body' }, h('b', {}, '御神籤')));
+
     const slip = (f, n) =>
       h('div', { class: 'omikuji-slip' },
-        h('span', { class: 'omikuji-no' }, `第 ${n} 签`),
-        h('div', { class: 'omikuji-rank' }, f.rank),
-        h('p', { class: 'omikuji-text' }, f.text),
+        h('div', { class: 'omikuji-slip-head' },
+          h('span', { class: 'omikuji-seal' }, '御神籤'),
+          h('span', { class: 'omikuji-no' }, `第 ${n} 签`)),
+        h('div', { class: 'omikuji-slip-main' },
+          h('div', { class: 'omikuji-rank' }, f.rank),
+          h('p', { class: 'omikuji-text' }, f.text)),
         h('div', { class: 'omikuji-luck' },
           h('div', {}, h('b', {}, '宜'), h('span', {}, f.good)),
           h('div', {}, h('b', {}, '忌'), h('span', {}, f.bad)),
           h('div', {}, h('b', {}, '小物'), h('span', {}, f.item)),
-          h('div', {}, h('b', {}, '幸运色'), h('span', {}, f.color))));
+          h('div', {}, h('b', {}, '色'), h('span', {}, f.color))));
 
     const render = () => {
       const left = MAX_DRAWS - state.draws.length;
       const last = state.draws.length ? FORTUNES[state.draws[state.draws.length - 1]] : null;
-      const tube = h('div', { class: `omikuji-tube${shaking ? ' is-shaking' : ''}` });
       const btn = h('button', {
         class: 'btn omikuji-btn', type: 'button', disabled: left <= 0 || shaking,
         onclick: draw,
@@ -55,7 +64,7 @@ export default {
 
       el.replaceChildren(
         h('div', { class: 'omikuji' },
-          ...(last ? [slip(last, state.draws.length)] : [tube]),
+          last ? slip(last, state.draws.length) : tube(),
           btn,
           h('p', { class: 'omikuji-note' }, left > 0 ? `今天还能抽 ${left} 次 · 结果只存在本机` : `明天再来 · ${today}`))
       );
