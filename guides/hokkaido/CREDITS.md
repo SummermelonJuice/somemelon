@@ -16,3 +16,11 @@
 | `img/ramen.webp` | Miso ramen (M) - Goemon Ramen Bar 2025-12-10.jpg | Andy Li | CC0 | [链接](https://commons.wikimedia.org/wiki/File:Miso_ramen_(M)_-_Goemon_Ramen_Bar_2025-12-10.jpg) |
 | `img/soupcurry.webp` | スープカレー Soup Curry.jpg | Otkoyg | CC BY-SA 4.0 | [链接](https://commons.wikimedia.org/wiki/File:%E3%82%B9%E3%83%BC%E3%83%97%E3%82%AB%E3%83%AC%E3%83%BC_Soup_Curry.jpg) |
 | `img/jingisukan.webp` | Jingisukan at Asahi Beer Community Hall.jpg | mdid | CC BY 2.0 | [链接](https://commons.wikimedia.org/wiki/File:Jingisukan_at_Asahi_Beer_Community_Hall.jpg) |
+
+## 站主提供的照片
+
+以下图片来自站主本人拍摄提供，经 AI 日漫化重绘（去除人物与水印）后使用：
+
+| 文件 | 原始照片 |
+|---|---|
+| `img/kaisendon.webp` | 北海道海鮮丼.jpg |

@@ -19,3 +19,12 @@
 | `img/k11.webp` | K11 Mall Exterior.jpg | Aabyedav | CC0 | [链接](https://commons.wikimedia.org/wiki/File:K11_Mall_Exterior.jpg) |
 | `img/harbourcity.webp` | Harbour City 31-12-2022.jpg | LN9267 | CC BY-SA 4.0 | [链接](https://commons.wikimedia.org/wiki/File:Harbour_City_31-12-2022.jpg) |
 | `img/mangrove.webp` | Mangrove Tree Park Shenzhen China (33554806342).jpg | Chris from Shenzhen, China | CC BY-SA 2.0 | [链接](https://commons.wikimedia.org/wiki/File:Mangrove_Tree_Park_Shenzhen_China_(33554806342).jpg) |
+
+## 站主提供的照片
+
+以下图片来自站主本人拍摄提供，经 AI 日漫化重绘（去除人物与水印）后使用：
+
+| 文件 | 原始照片 |
+|---|---|
+| `img/xiaomeisha.webp` | 小梅沙海滨栈道.jpg |
+| `img/beizaijiao.webp` | 背仔角.jpg |
