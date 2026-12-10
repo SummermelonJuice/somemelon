@@ -19,7 +19,8 @@ export const NAV = [
 
 // 首页「状态卡」：手写，不联网。改成你自己的就行
 export const STATUS = [
-  { label: '最近在追', value: '（在这里写你追的番）' },
-  { label: '最近在听', value: '（在这里写你循环的歌）' },
-  { label: '最近在玩', value: '（在这里写你在玩的游戏）' },
+  { label: '最近在追', value: 'Code Geass 反叛的鲁鲁修' },
+  { label: '最近在听', value: '《无人的海边》— 霓虹花园' },
+  { label: '最近在玩', value: '影之刃零' },
+  { label: '最近想吃', value: '啫啫煲' },
 ];

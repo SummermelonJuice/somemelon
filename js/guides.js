@@ -20,6 +20,15 @@ export const guides = [
     tags: ['日本', '雪季', '5天4晚'],
     meta: '札幌 4 晚 · JR + 巴士 · 日归温泉',
   },
+  {
+    id: 'dapeng',
+    dir: 'dapeng',
+    title: '深圳 · 大鹏半岛 2 天 1 夜',
+    desc: '古城、玻璃海、悬崖海岸。路线、交通、美食、住宿一次看完。',
+    cover: '/guides/dapeng/img/cover.webp',
+    tags: ['深圳', '海边', '2天1夜'],
+    meta: '住较场尾 · 主要景点免费 · 旺季需预约',
+  },
 ];
 
 /** 攻略卡片（首页与攻略列表页共用） */

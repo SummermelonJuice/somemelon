@@ -4,6 +4,7 @@
 export const modules = [
   () => import(new URL('../modules/omikuji/module.js', import.meta.url).href),
   () => import(new URL('../modules/answers/module.js', import.meta.url).href),
+  () => import(new URL('../modules/bomb/module.js', import.meta.url).href),
 ];
 
 let cache = null;
