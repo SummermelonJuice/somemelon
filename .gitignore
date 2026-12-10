@@ -3,5 +3,7 @@ node_modules/
 .DS_Store
 Thumbs.db
 
-# 含个人隐私的原始资料，不进公开仓库
+# 含个人隐私的原始资料与用户自备素材，不进公开仓库
 docs/travel-HK.md
+docs/hokkaido-5d4n.md
+docs/1.png

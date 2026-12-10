@@ -11,6 +11,15 @@ export const guides = [
     tags: ['香港', '徒步', '2天1夜'],
     meta: '8–10km · 罗湖口岸 · 的士直达',
   },
+  {
+    id: 'hokkaido',
+    dir: 'hokkaido',
+    title: '北海道 · 札幌 5 天 4 晚',
+    desc: '小樽雪景、登别温泉、札幌美食。以札幌为基地，路线、交通、御寒装备一次看完。',
+    cover: '/guides/hokkaido/img/cover.webp',
+    tags: ['日本', '雪季', '5天4晚'],
+    meta: '札幌 4 晚 · JR + 巴士 · 日归温泉',
+  },
 ];
 
 /** 攻略卡片（首页与攻略列表页共用） */

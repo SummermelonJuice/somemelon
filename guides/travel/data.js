@@ -2,7 +2,7 @@
 // 地图为简化示意图，非测绘比例；车费、班次、票价等以出行前官方信息为准。
 
 const MAP = name => new URL(`./maps/${name}`, import.meta.url).href;
-const IMG = name => new URL(`./img/${name}`, import.meta.url).href;
+const IMG = name => new URL(`./img/${name.endsWith('.webp') ? name : `${name}.webp`}`, import.meta.url).href;
 
 export const GUIDE = {
   title: '香港 · 麦理浩径东坝环线',
@@ -10,6 +10,8 @@ export const GUIDE = {
   chips: ['徒步 8–10km', '爬升 430–630m', '单向不走回头路', '罗湖口岸 6:30–24:00'],
   intro:
     '第一天走香港最漂亮的山海线：从万宜水库东坝出发，一路穿到西湾亭坐村巴出西贡，晚上在尖沙咀看维港；第二天在深圳走海岸栈道、看日落收尾。全程不走回头路，真正必须卡住的只有一趟 18:00 收班的村巴。',
+  id: 'hk-maclehose',
+  img: IMG,
   cover: IMG('cover.webp'),
   credits: '配图由 Wikimedia Commons 的自由授权照片经 AI 日漫化重绘（已去除人物与水印，授权与来源见 CREDITS.md）；标注「示意图」的三张为 AI 生成，非实景。',
   tabs: [
