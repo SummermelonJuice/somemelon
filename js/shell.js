@@ -230,7 +230,7 @@ function initCat() {
   };
   const next = () => { i = (i + 1) % CAT_LINES.length; show(); };
   const img = h('img', {
-    src: '/assets/img/cat.webp', alt: '水饺', width: 217, height: 300,
+    src: '/assets/img/cat.webp', alt: '水饺', width: 610, height: 600,
     role: 'button', tabindex: '0', 'aria-label': '水饺，点一下换一句话',
     onclick: next,
     onkeydown: e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); next(); } },

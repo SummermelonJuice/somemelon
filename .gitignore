@@ -11,3 +11,4 @@ docs/1.png
 # 站主自备的原始照片（已在 guides/*/img 里处理成 WebP）
 docs/*.jpg
 docs/*.jpeg
+docs/*.png
