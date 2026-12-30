@@ -33,6 +33,20 @@ guides/                 ← 攻略（核心内容），一 篇一个目录
 └─ dapeng/              深圳 · 大鹏半岛 2 天 1 夜
    每个目录：index.html（宿主）+ guide.js + data.js + img/ + CREDITS.md
 modules/                ← 可插拔小功能：omikuji（御神签）/ answers（答案书）/ bomb（炸弹彩蛋）
+newyear/                ← 元旦彩蛋页（独立页，不走 shell.js）
+├─ index.html           跨年入场券（门禁）→ 信封 → 信
+├─ ny.css / ny.js       样式与逻辑（白天浮尘 ↔ 雪夜、WebCrypto 解密、逐段浮现）
+└─ letter.enc.js        信的密文（构建产物，勿手改）
+photos/                 ← 照片墙（独立页，同一把钥匙）
+├─ index.html           有钥匙直接进；没有钥匙只提示「从信里进来」（不要求输入）
+├─ pw.css / pw.js       瀑布流 + 看大图（左右键、Esc）；图片在浏览器里现解密
+├─ manifest.enc.js      清单密文：文件名、说明、尺寸、内容密钥（构建产物，勿手改）
+├─ img/*.enc            照片密文，文件名是原文件名的 sha1 前 10 位
+├─ bgm.enc              背景音乐密文（可选，没有就安静跳过）
+└─ bgm.key.enc.js       音乐内容密钥的密文（构建产物，勿手改）
+tools/seal-letter.mjs   把明文信封成 letter.enc.js（明文与答案都不进仓库）
+tools/seal-photos.mjs   照片转 WebP（不带 EXIF）+ 封存清单
+tools/seal-bgm.mjs      背景音乐加密封存
 js/
 ├─ config.js            站点信息、导航、状态卡（改站名/导航/状态卡只动这里）
 ├─ core.js              内核：h() / $ / bus / store / observe / mountModule / loadCss
@@ -96,6 +110,50 @@ export default {
 
 规矩：模块之间禁止互相引用；样式用 `tv-`/`an-` 之类模块前缀；加载失败只炸自己的容器；代码按需动态 `import()`，不进首屏。首页内嵌用 `<div data-module="id"></div>`。
 
+### 改元旦彩蛋页的信
+
+信的内容**不存明文**。改完明文后重新封一次（明文放仓库外，答案和暗号走环境变量，都不进 git）：
+
+```bash
+SEAL_ANSWERS="答案一,答案二" SEAL_SECRET="暗号" node tools/seal-letter.mjs /仓库外/明文.txt
+npm run check
+```
+
+明文格式：第 1 行称呼，中间一行一段（空行忽略），最后 2 行落款（`SEAL_SIGN_LINES` 可改行数）。
+加密：密钥材料 = 答案去空白后小写 + `|` + 暗号去空白后小写；密钥 = PBKDF2-SHA256(密钥材料, salt, 210000) → AES-256-GCM，每个答案各封一封。
+**暗号不要写进仓库、文档、记忆**，只在跑脚本时用环境变量传。
+入口：导航「元旦」（`js/config.js` 的 `NAV`，带 `cls: 'nav-ny'`）+ 首页最下方 `.p-newyear` 彩蛋面板。页面带 `noindex`，不在 sitemap / RSS 里。
+
+**两幕两种天色**：入场券在暖白日光里（`.sky-day`），答对后 `body.night` 把 `.sky-night` 淡入，canvas 从浮尘切到落雪，然后才是信封和信。配色只用象牙白 / 墨 / 旧金 / 一点朱红。
+
+**照片墙入口**：`newyear/ny.js` 顶部的 `const PHOTO_WALL = null`，填成地址（如 `'/photos/'`）后，信的最下面会出现一个细线卡片入口；留 `null` 就不显示（所以现在没有死链）。文案在 `renderWall()` 里改。
+
+### 换照片 / 加照片
+
+照片源目录在仓库外（站主自备）。跑一次脚本，照片转 WebP（不带 EXIF）、文件名换成哈希、说明文字（= 原文件名）加密封存：
+
+```bash
+SEAL_ANSWERS="答案一,答案二" SEAL_SECRET="暗号" \
+SEAL_CUTOUTS="许卓.jpg:left,调调.png:right" \
+node tools/seal-photos.mjs /仓库外/照片目录
+npm run check
+```
+
+顺序 = 源目录文件名排序。`photos/img/` 是产物目录，脚本每次先清空再写。
+`SEAL_CUTOUTS`（可选）里的文件不进照片墙，而是**抠成透明底小人**放进清单的 `cutouts`，前端把它们贴在屏幕左下 / 右下角，用 CSS 动画在 2 分钟内慢慢走到画面中间挨着（`photos/pw.css` 的 `.cutout`）。抠图逻辑在脚本的 `matte()`：从四边扩散 + 清掉被描边围住的纯背景块 + 削掉 1px 白边；参数 `BG_TOL / POCKET_*` 在文件顶部。
+照片墙**不设门禁**：钥匙由元旦页在答对时写进 `sessionStorage`（`ny_key`，同一个标签页内有效），所以从信里点过去直接进；直接访问 `/photos/`（或新开标签页）只会看到一句「从信里进来吧」和一个回信的链接，不会要求输入名字和暗号。钥匙失效时元旦页会退回白天那张券。
+
+### 换背景音乐
+
+音频**先压好**（64kbps 左右的 mp3 当背景足够），放进 `photos/bgm.mp3` 就行：
+
+```bash
+# 站主自备压缩好的 mp3，直接放到 photos/bgm.mp3；页面会优先用它
+npm run check
+```
+
+页面打开照片墙时自动播放，音量固定 0.25，循环；浏览器拦截自动出声时会提示「点一下页面，开声音」，右下角 ♪ 可静音。没有 `bgm.mp3` 时会去找加密的 `bgm.enc`（`tools/seal-bgm.mjs` 封存的那套，可选），两者都没有就安静跳过，不影响看照片。
+
 ### 加文章
 往 `content/posts/` 丢 `.md`（front matter：`title / date / tags / summary`），`npm run build`。
 
@@ -103,6 +161,8 @@ export default {
 
 **隐私**
 - 站主邮箱、密码**绝不写入**仓库、文档、配置、记忆（仓库公开，git 历史删不掉）。git 提交身份用 `SummermelonJuice@users.noreply.github.com`
+- **元旦彩蛋页的信同理**：明文、答案、暗号、收信人名字一律不进仓库、文档、记忆，只提交密文。口令是客户端校验，只挡搜索引擎和随手翻源码的人，**不是真正的安全**；知道答案 + 暗号的人＝能读信。介意就换私有仓库或加 Cloudflare Access
+- **照片墙的照片是真人真事，比信更敏感**：`photos/img/*.enc` 现在是密文（每张图用一把随机 256 位内容密钥做 AES-256-GCM，内容密钥藏在加密清单里），所以即使仓库公开，别人也下载不到能看的图。**但这不等于绝对安全**：口令是客户端校验，知道答案 + 暗号的人＝能解密，页面打开后图片也在浏览器里、可以截图。真要上线仍建议把仓库转私有
 - `docs/travel-HK.md`、`docs/hokkaido-5d4n.md`、`docs/1.png`、`docs/*.jpg`、`docs/*.png` 已 gitignore，是站主原始素材（含隐私），**不要提交、不要外传**
 - 攻略内容必须脱敏：删除出行日期/星期、个人钟点、同行人、住宿、航班、出发地、预算明细；时间轴改成「上午/中午/下午/傍晚/晚上」；只保留公开时刻（口岸开放时间、班车班次等）。改完用关键词全站扫一遍
 

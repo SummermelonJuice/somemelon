@@ -15,6 +15,7 @@ export const NAV = [
   { label: '文章', href: '/blog/' },
   { label: '攻略', href: '/guides/' },
   { label: '应用', href: '/apps/' },
+  { label: '元旦', href: '/newyear/', cls: 'nav-ny' },
 ];
 
 // 首页「状态卡」：手写，不联网。icon 可选 tv / music / game / food

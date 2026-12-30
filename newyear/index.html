@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>元旦 · Somemelon</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="2027，新年快乐。">
+<link rel="icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="./ny.css">
+<script>try{if(sessionStorage.getItem('ny_key'))document.documentElement.classList.add('has-key')}catch(e){}</script>
+</head>
+<body class="ny">
+<div class="sky sky-day" aria-hidden="true"></div>
+<div class="sky sky-night" aria-hidden="true"></div>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<!-- 第一幕：跨年入场券（暖白日光） -->
+<section class="gate" id="gate" aria-labelledby="gate-q">
+  <div class="ticket-wrap" id="ticket">
+    <div class="ticket">
+      <div class="t-main">
+        <p class="t-head"><span>2027 · 元旦</span><span class="t-no" id="tno">No. 2027·0001</span></p>
+        <p class="t-title">跨年入场券</p>
+        <h1 id="gate-q">欢迎来到这里，请问你是？</h1>
+        <p class="t-sub">凭此券，进入一个人的 2027。</p>
+        <form id="ask" autocomplete="off" novalidate>
+          <label class="t-field">
+            <span class="t-label">姓名</span>
+            <input id="who" type="text" placeholder="写下你的名字" aria-label="你的名字"
+                   autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24">
+            <span class="stamp" id="stamp" aria-hidden="true"></span>
+          </label>
+          <label class="t-field">
+            <span class="t-label">暗号</span>
+            <input id="code" type="text" placeholder="写下暗号" aria-label="暗号"
+                   autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" maxlength="24">
+          </label>
+          <button type="submit" id="go">检票</button>
+        </form>
+        <p class="msg" id="msg" role="status" aria-live="polite"></p>
+        <p class="t-fine">本券不记名 · 不挂失 · 不转让 · 名字暗号都要对</p>
+      </div>
+      <div class="t-stub" aria-hidden="true">
+        <span>一人一券</span>
+        <i>✦</i>
+        <span>概不退换</span>
+      </div>
+    </div>
+  </div>
+
+  <p class="foot"><a href="/">← 回瓜田</a></p>
+</section>
+
+<!-- 第二幕：雪夜 · 信封 → 信 -->
+<main class="stage" id="stage" hidden>
+  <p class="lead" id="lead">有人给你留了一封信。</p>
+
+  <div class="envelope" id="env" role="button" tabindex="0" aria-label="拆开信封">
+    <span class="env-back" aria-hidden="true"></span>
+    <span class="env-sheet" aria-hidden="true"></span>
+    <span class="env-front" aria-hidden="true"></span>
+    <span class="env-flap" aria-hidden="true"></span>
+    <span class="seal" aria-hidden="true">2027</span>
+  </div>
+  <p class="tip" id="tip">点这里，拆开它</p>
+
+  <article class="paper" id="paper" hidden>
+    <p class="salutation" id="salutation"></p>
+    <div class="body" id="body"></div>
+    <footer class="sign" id="sign"></footer>
+    <span class="stamp-mark" aria-hidden="true">新年<br>快乐</span>
+  </article>
+
+  <div class="ending" id="ending" hidden>
+    <p class="wish">2027，新年快乐。</p>
+    <p class="back"><a href="/">← 回瓜田</a></p>
+  </div>
+
+  <!-- 照片墙入口：默认不显示，ny.js 里把 PHOTO_WALL 填成地址就会出现在信的最下面 -->
+  <section class="wall" id="wall" hidden></section>
+</main>
+
+<script type="module" src="./ny.js"></script>
+</body>
+</html>

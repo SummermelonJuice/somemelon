@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>照片墙 · Somemelon</title>
+<meta name="robots" content="noindex,nofollow">
+<meta name="description" content="以后要继续下去啊。">
+<link rel="icon" href="/assets/img/favicon.svg">
+<link rel="stylesheet" href="./pw.css">
+</head>
+<body class="pw">
+
+<!-- 没有钥匙（比如直接打开这一页）：不要求输入，只给一句话和一个回信里的入口 -->
+<section class="gate" id="gate" hidden>
+  <div class="card">
+    <p class="kicker">照片墙</p>
+    <h1>从信里进来吧</h1>
+    <p class="note">这一页要带着信里的钥匙才打得开。</p>
+    <p class="go"><a href="/newyear/">← 回到信</a></p>
+  </div>
+</section>
+
+<main class="wall" id="wall" hidden>
+  <header class="w-head">
+    <p class="w-kicker">以后要继续下去啊</p>
+    <h1>照片墙</h1>
+  </header>
+  <div class="grid" id="grid"></div>
+  <footer class="w-foot">
+    <a href="/newyear/">← 回到信</a>
+    <a href="/">回瓜田</a>
+  </footer>
+</main>
+
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="看大图">
+  <button class="lb-btn lb-prev" id="lbPrev" type="button" aria-label="上一张">‹</button>
+  <figure>
+    <img id="lbImg" alt="">
+    <figcaption id="lbCap"></figcaption>
+  </figure>
+  <button class="lb-btn lb-next" id="lbNext" type="button" aria-label="下一张">›</button>
+  <button class="lb-btn lb-close" id="lbClose" type="button" aria-label="关闭">×</button>
+</div>
+
+<!-- 背景音乐开关：没有音频文件时整个不显示 -->
+<button class="bgm" id="bgm" type="button" hidden aria-label="背景音乐开关" aria-pressed="false">♪</button>
+<p class="bgm-hint" id="bgmHint" hidden>点一下页面，开声音</p>
+
+<script type="module" src="./pw.js"></script>
+</body>
+</html>

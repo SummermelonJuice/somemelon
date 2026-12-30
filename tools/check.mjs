@@ -23,7 +23,7 @@ const walk = async dir => {
 const gz = async file => zlib.gzipSync(await readFile(file)).length;
 
 console.log('\n[1/5] 构建产物');
-for (const f of ['index.html', '404.html', 'apps/index.html', 'blog/index.html', 'guides/index.html', 'blog/index.json', 'rss.xml', 'sitemap.xml', 'assets/css/core.css', 'js/core.js', 'js/shell.js', 'js/registry.js', 'js/guides.js', 'js/guide-page.js']) {
+for (const f of ['index.html', '404.html', 'apps/index.html', 'blog/index.html', 'guides/index.html', 'newyear/index.html', 'newyear/letter.enc.js', 'photos/index.html', 'photos/manifest.enc.js', 'blog/index.json', 'rss.xml', 'sitemap.xml', 'assets/css/core.css', 'js/core.js', 'js/shell.js', 'js/registry.js', 'js/guides.js', 'js/guide-page.js']) {
   existsSync(path.join(ROOT, f)) ? ok(f) : bad(`缺少文件 ${f}`);
 }
 
@@ -42,7 +42,7 @@ try {
 }
 
 console.log('\n[3/5] 死链与资源引用');
-const htmlFiles = [path.join(ROOT, 'index.html'), path.join(ROOT, '404.html'), path.join(ROOT, 'apps/index.html'), path.join(ROOT, 'blog/index.html')];
+const htmlFiles = [path.join(ROOT, 'index.html'), path.join(ROOT, '404.html'), path.join(ROOT, 'apps/index.html'), path.join(ROOT, 'blog/index.html'), path.join(ROOT, 'newyear/index.html'), path.join(ROOT, 'photos/index.html')];
 if (existsSync(path.join(ROOT, 'blog/posts'))) htmlFiles.push(...(await walk(path.join(ROOT, 'blog/posts'))).filter(f => f.endsWith('.html')));
 if (existsSync(path.join(ROOT, 'guides'))) htmlFiles.push(...(await walk(path.join(ROOT, 'guides'))).filter(f => f.endsWith('.html')));
 let linkCount = 0;

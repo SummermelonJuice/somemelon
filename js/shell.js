@@ -13,7 +13,7 @@ function renderNav() {
   if (!host) return;
   const path = location.pathname.replace(/index\.html$/, '');
   const links = NAV.map(n =>
-    h('a', { href: n.href, 'aria-current': path === n.href || (n.href !== '/' && path.startsWith(n.href)) ? 'page' : null }, n.label)
+    h('a', { href: n.href, class: n.cls || null, 'aria-current': path === n.href || (n.href !== '/' && path.startsWith(n.href)) ? 'page' : null }, n.label)
   );
   host.replaceChildren(
     h('nav', { class: 'site-nav', 'aria-label': '主导航' },

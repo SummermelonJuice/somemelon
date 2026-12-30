@@ -33,11 +33,15 @@ button{font:inherit;color:inherit;cursor:pointer}
 .brand img{width:30px;height:30px}
 .brand small{font-size:12px;padding:1px 8px;border:2px solid var(--ink);border-radius:999px;background:var(--lemon);color:var(--ink)}
 .nav-links{display:flex;gap:6px;margin-left:auto}
-.nav-links a{position:relative;padding:6px 14px;font-weight:800;color:var(--ink);border-radius:10px}
+.nav-links a{position:relative;padding:6px 14px;font-weight:800;color:var(--ink);border-radius:10px;white-space:nowrap}
 .nav-links a:hover{background:var(--sky-ll)}
 .nav-links a[aria-current="page"]{color:var(--sky-d)}
 .nav-links a[aria-current="page"]::after{content:"";position:absolute;left:12px;right:12px;bottom:2px;height:5px;border-radius:3px;background:var(--sky);transform:rotate(-2deg)}
 .nav-tools{display:flex;gap:8px}
+.nav-links a.nav-ny{color:#c8322d}
+.nav-links a.nav-ny::before{content:"✦";margin-right:4px;font-size:11px;color:#e8a92c;vertical-align:1px}
+.nav-links a.nav-ny[aria-current="page"]{color:#c8322d}
+.nav-links a.nav-ny[aria-current="page"]::after{background:#e8a92c}
 .icon-btn{width:38px;height:38px;display:grid;place-items:center;padding:0;border:3px solid var(--ink);border-radius:50%;background:#fff;box-shadow:0 3px 0 var(--ink)}
 .icon-btn:hover{background:var(--sky-ll)}
 .icon-btn:active{transform:translateY(2px);box-shadow:0 1px 0 var(--ink)}
@@ -101,6 +105,39 @@ button{font:inherit;color:inherit;cursor:pointer}
 .p-omikuji{grid-column:span 5;transform:rotate(.4deg);background:linear-gradient(180deg,#fff7fb,#fff)}
 .p-answers{grid-column:span 7;transform:rotate(-.4deg)}
 .p-apps{grid-column:span 12}
+
+/* ---------- 首页：元旦彩蛋入口 ---------- */
+.p-newyear{
+  grid-column:span 12;display:flex;align-items:center;gap:18px;padding:20px 24px;color:#fff;text-decoration:none;
+  background:
+    radial-gradient(420px 220px at 12% 0%,rgba(255,170,110,.28) 0,transparent 62%),
+    radial-gradient(520px 260px at 92% 100%,rgba(90,140,255,.3) 0,transparent 60%),
+    linear-gradient(120deg,#161c4a,#2a1a4f 62%,#3d1c46);
+  transition:transform .15s,box-shadow .15s;
+}
+.p-newyear:hover{transform:translate(-2px,-3px);box-shadow:var(--shadow-hover)}
+.js .p-newyear[data-reveal].in:hover{transform:translate(-2px,-3px);box-shadow:var(--shadow-hover)}
+.ny-lantern{
+  flex:none;width:44px;height:52px;border-radius:50% 50% 46% 46%;
+  background:radial-gradient(circle at 50% 34%,#ffb08a 0,#f0554a 46%,#b62b27 100%);
+  box-shadow:0 0 26px rgba(255,96,72,.6),inset 0 -6px 10px rgba(0,0,0,.28);
+  position:relative;animation:ny-sway 5s ease-in-out infinite;transform-origin:top center;
+}
+.ny-lantern::before,.ny-lantern::after{content:"";position:absolute;left:50%;transform:translateX(-50%);width:52%;height:12%;border-radius:3px;background:linear-gradient(#ffe6a6,#c9952f)}
+.ny-lantern::before{top:-8%}
+.ny-lantern::after{bottom:-8%}
+@keyframes ny-sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+.ny-text{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ny-text b{font-size:18px;font-weight:900;letter-spacing:.14em;color:#f6d58b}
+.ny-text span{font-size:14px;color:rgba(255,255,255,.86)}
+.ny-go{flex:none;margin-left:auto;padding:8px 20px;font-weight:900;color:#4a1712;border-radius:999px;
+  background:linear-gradient(180deg,#ffe7ae,#e8b452);box-shadow:0 4px 0 rgba(0,0,0,.35)}
+@media (max-width:560px){
+  .p-newyear{gap:14px;padding:18px 16px}
+  .ny-text b{font-size:16px;letter-spacing:.08em}
+  .ny-text span{font-size:13px}
+  .ny-go{padding:7px 14px;font-size:14px}
+}
 
 /* ---------- 攻略列表：一栏一个横向长条，攻略多了也整齐 ---------- */
 .guide-grid{display:grid;gap:14px}
@@ -177,6 +214,15 @@ button{font:inherit;color:inherit;cursor:pointer}
   .nav-links a{padding:6px 9px;font-size:14px}
   .brand small{display:none}
   .brand{font-size:18px}
+}
+@media (max-width:420px){
+  .nav-in{gap:6px}
+  .brand{font-size:16px;gap:6px}
+  .brand img{width:26px;height:26px}
+  .nav-links{gap:1px}
+  .nav-links a{padding:6px 6px;font-size:13px}
+  .nav-links a.nav-ny::before{display:none}
+  .icon-btn{width:34px;height:34px;border-width:2px}
 }
 
 /* ---------- 看板娘 ---------- */
